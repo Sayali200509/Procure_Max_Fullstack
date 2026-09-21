@@ -434,3 +434,18 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 - Positive: Direct connection for migration operations
 - Positive: Follows Supabase best practices
 - Negative: Requires two database URL environment variables
+
+---
+
+## ADR-023: Permission Matrix v2.2 Threshold Ownership
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** The permission matrix needs distinct ownership for purchase-order and payment approval thresholds, plus explicit payment visibility.
+
+**Decision:** Replace `canManageSettings` with `canManagePOApprovalThreshold` for `PURCHASE_MANAGER` and `canManagePaymentApprovalThreshold` for `ACCOUNT_MANAGER`. Add `canViewPayments` for both roles. Every threshold change must be audit-logged with its old and new values.
+
+**Consequences:**
+- Positive: Threshold administration follows separation of duties and least privilege.
+- Positive: Payment visibility is explicit and independently enforceable.
+- Negative: Backend authorization and audit implementations must adopt the new permission names.

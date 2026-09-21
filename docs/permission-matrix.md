@@ -1,10 +1,10 @@
-# Permission Matrix v2.1
+# Permission Matrix v2.2
 
 This document defines the backend authorization contract and the frontend permission hints for ProcureMax. Frontend checks are UX gates only; backend authorization remains the security boundary.
 
 ## Permission List
 
-The v2.1 permission list contains 36 permissions:
+The v2.2 permission list contains 38 permissions:
 
 1. `canViewDashboard`
 2. `canViewPurchaseOrders`
@@ -28,24 +28,26 @@ The v2.1 permission list contains 36 permissions:
 20. `canManageInvoices`
 21. `canRecordPayments`
 22. `canApprovePayments`
-23. `canViewBudgets`
-24. `canManageBudgets`
-25. `canViewReports`
-26. `canExportReports`
-27. `canManageCategories`
-28. `canManageProducts`
-29. `canManageUsers`
-30. `canViewSettings`
-31. `canAccessAuditLogs`
-32. `canViewProducts`
-33. `canApproveReorders`
-34. `canManageSettings`
-35. `canApproveHighValuePurchaseOrders`
-36. `canCoApproveHighValuePayments`
+23. `canViewPayments`
+24. `canViewBudgets`
+25. `canManageBudgets`
+26. `canViewReports`
+27. `canExportReports`
+28. `canManageCategories`
+29. `canManageProducts`
+30. `canManageUsers`
+31. `canViewSettings`
+32. `canAccessAuditLogs`
+33. `canViewProducts`
+34. `canApproveReorders`
+35. `canManagePOApprovalThreshold`
+36. `canManagePaymentApprovalThreshold`
+37. `canApproveHighValuePurchaseOrders`
+38. `canCoApproveHighValuePayments`
 
-## Current v2.1 Matrix
+## Current v2.2 Matrix
 
-This is the role assignment being carried forward into the v2 permission model before the recommended least-privilege adjustments.
+This is the role assignment being carried forward into the v2.2 permission model before the recommended least-privilege adjustments.
 
 | Permission | PURCHASE_MANAGER | ACCOUNT_MANAGER | INVENTORY_OFFICER | VENDOR | IT_ADMIN |
 | --- | --- | --- | --- | --- | --- |
@@ -71,6 +73,7 @@ This is the role assignment being carried forward into the v2 permission model b
 | canManageInvoices | no | yes | no | no | no |
 | canRecordPayments | no | yes | no | no | no |
 | canApprovePayments | no | yes | no | no | no |
+| canViewPayments | yes | yes | no | no | no |
 | canViewBudgets | yes | yes | no | no | no |
 | canManageBudgets | no | yes | no | no | no |
 | canViewReports | no | no | no | no | no |
@@ -82,11 +85,12 @@ This is the role assignment being carried forward into the v2 permission model b
 | canAccessAuditLogs | no | no | no | no | yes |
 | canViewProducts | yes | no | yes | no | no |
 | canApproveReorders | yes | no | no | no | no |
-| canManageSettings | yes | yes | no | no | no |
+| canManagePOApprovalThreshold | yes | no | no | no | no |
+| canManagePaymentApprovalThreshold | no | yes | no | no | no |
 | canApproveHighValuePurchaseOrders | no | yes | no | no | no |
 | canCoApproveHighValuePayments | yes | no | no | no | no |
 
-## Recommended Least-Privilege Matrix
+## Recommended Least-Privilege Matrix v2.2
 
 | Permission | PURCHASE_MANAGER | ACCOUNT_MANAGER | INVENTORY_OFFICER | VENDOR | IT_ADMIN |
 | --- | --- | --- | --- | --- | --- |
@@ -112,6 +116,7 @@ This is the role assignment being carried forward into the v2 permission model b
 | canManageInvoices | no | yes | no | no | no |
 | canRecordPayments | no | yes | no | no | no |
 | canApprovePayments | no | yes | no | no | no |
+| canViewPayments | yes | yes | no | no | no |
 | canViewBudgets | yes | yes | no | no | no |
 | canManageBudgets | no | yes | no | no | no |
 | canViewReports | yes | yes | yes | no | no |
@@ -123,13 +128,14 @@ This is the role assignment being carried forward into the v2 permission model b
 | canAccessAuditLogs | no | no | no | no | yes |
 | canViewProducts | yes | no | yes | no | no |
 | canApproveReorders | yes | no | no | no | no |
-| canManageSettings | yes | yes | no | no | no |
+| canManagePOApprovalThreshold | yes | no | no | no | no |
+| canManagePaymentApprovalThreshold | no | yes | no | no | no |
 | canApproveHighValuePurchaseOrders | no | yes | no | no | no |
 | canCoApproveHighValuePayments | yes | no | no | no | no |
 
 ### Reasons for Differences
 
-Only cells that differ between the current and recommended v2.1 tables are listed:
+Only cells that differ between the current and recommended v2.2 tables are listed:
 
 - `canViewDashboard` / `IT_ADMIN`: IT administration lands in settings and users rather than business operations.
 - `canCreatePurchaseOrders` / `INVENTORY_OFFICER`: inventory staff request replenishment through reorders; procurement owns PO creation.
@@ -146,7 +152,9 @@ Only cells that differ between the current and recommended v2.1 tables are liste
 
 - Every role is limited to records belonging to the authenticated user's organization. Organization identity is derived by the backend from authentication and cannot be supplied or overridden by the client.
 - `VENDOR` is additionally limited to the vendor's own supplier record and that supplier's purchase orders, quotations, and invoices.
+- `VENDOR` sees only RFQs addressed to the vendor's own supplier record.
 - `VENDOR` can never view quotations or other purchasing data belonging to another vendor.
+- `INVENTORY_OFFICER`'s `canViewReports` is limited to inventory and stock reports.
 - Role permissions do not widen data scope; the backend must enforce both the permission and the applicable organization or supplier filter on every read and write.
 
 ## Separation of Duties
@@ -156,7 +164,8 @@ Only cells that differ between the current and recommended v2.1 tables are liste
 - Purchase orders above the configured threshold require `canApproveHighValuePurchaseOrders` from `ACCOUNT_MANAGER`; the high-value approver must satisfy `approver_id != creator_id`.
 - Payment approval requires `canApprovePayments` and `approver_id != recorder_id`.
 - Payments above the configured threshold require `canCoApproveHighValuePayments` from `PURCHASE_MANAGER`; `co_approver_id != recorder_id` and `co_approver_id != approver_id`.
-- Only `PURCHASE_MANAGER` users with `canManageSettings` may change the purchase-order approval threshold, and only `ACCOUNT_MANAGER` users with `canManageSettings` may change the payment approval threshold.
+- Only `PURCHASE_MANAGER` users with `canManagePOApprovalThreshold` may change the purchase-order approval threshold, and only `ACCOUNT_MANAGER` users with `canManagePaymentApprovalThreshold` may change the payment approval threshold.
+- Every threshold change is audit-logged with the actor, organization, threshold, old value, new value, and timestamp.
 - `IT_ADMIN` cannot change their own role or remove the last active `IT_ADMIN` account.
 - All role changes are audit-logged, including the actor, organization, target user, previous role, new role, and timestamp.
 
@@ -180,13 +189,11 @@ Vendor delivery-status updates are deferred to a later version.
 
 The following existing UI actions still need implementation or permission wiring:
 
-- Edit a purchase order; the current edit control is disabled, but no permission represents the action.
-- Duplicate a purchase order.
-- View or export purchase-order CSV data; export has no dedicated permission.
+- Edit and duplicate purchase orders are covered by `canCreatePurchaseOrders` and are allowed only while the purchase order is in `DRAFT`.
 
 ## Rule Checks
 
-| Rule | Current frontend result | Finding |
+| Rule | Status before backend enforcement | Finding |
 | --- | --- | --- |
 | The person who creates a PO cannot approve it. | Breaks | `PURCHASE_MANAGER` has both permissions; backend actor comparison is required even when the role has both capabilities. |
 | The person who records a payment cannot approve it. | Breaks | Recording and approval are now separate permissions, but backend actor comparison is still required. |
