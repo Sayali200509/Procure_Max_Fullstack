@@ -1,10 +1,174 @@
-# Permission Matrix
+# Permission Matrix v2
 
-This document describes the frontend permission state as it exists today. Frontend checks are UX gates only; backend authorization remains the security boundary.
+This document defines the backend authorization contract and the frontend permission hints for ProcureMax. Frontend checks are UX gates only; backend authorization remains the security boundary.
 
-The project documentation refers to 19 permission names. `frontend/src/lib/roleContext.tsx` currently defines and consumes an additional `canViewSettings` flag, which is not included in the 19-row tables below. Today it is `no` for every role except `IT_ADMIN`, where it is `yes`.
+## Permission List
 
-## Current Frontend Matrix
+The v2 permission list contains 31 permissions:
+
+1. `canViewDashboard`
+2. `canViewPurchaseOrders`
+3. `canCreatePurchaseOrders`
+4. `canApprovePurchaseOrders`
+5. `canCancelPurchaseOrders`
+6. `canRejectPurchaseOrders`
+7. `canViewSuppliers`
+8. `canManageSuppliers`
+9. `canViewInventory`
+10. `canManageInventory`
+11. `canReceiveGoods`
+12. `canViewReorders`
+13. `canCreateReorders`
+14. `canViewQuotations`
+15. `canCreateRFQ`
+16. `canAcceptQuotation`
+17. `canSubmitQuotation`
+18. `canViewInvoices`
+19. `canSubmitInvoice`
+20. `canManageInvoices`
+21. `canRecordPayments`
+22. `canApprovePayments`
+23. `canViewBudgets`
+24. `canManageBudgets`
+25. `canViewReports`
+26. `canExportReports`
+27. `canManageCategories`
+28. `canManageProducts`
+29. `canManageUsers`
+30. `canViewSettings`
+31. `canAccessAuditLogs`
+
+## Current v2 Matrix
+
+This is the role assignment being carried forward into the v2 permission model before the recommended least-privilege adjustments.
+
+| Permission | PURCHASE_MANAGER | ACCOUNT_MANAGER | INVENTORY_OFFICER | VENDOR | IT_ADMIN |
+| --- | --- | --- | --- | --- | --- |
+| canViewDashboard | yes | yes | yes | yes | yes |
+| canViewPurchaseOrders | yes | yes | yes | yes | yes |
+| canCreatePurchaseOrders | yes | no | yes | no | no |
+| canApprovePurchaseOrders | yes | no | no | no | no |
+| canCancelPurchaseOrders | no | no | no | no | no |
+| canRejectPurchaseOrders | no | no | no | no | no |
+| canViewSuppliers | yes | yes | yes | no | no |
+| canManageSuppliers | yes | no | no | no | no |
+| canViewInventory | no | no | yes | no | no |
+| canManageInventory | no | no | yes | no | no |
+| canReceiveGoods | no | no | no | no | no |
+| canViewReorders | yes | no | yes | no | no |
+| canCreateReorders | no | no | yes | no | no |
+| canViewQuotations | yes | no | no | yes | no |
+| canCreateRFQ | yes | no | no | no | no |
+| canAcceptQuotation | yes | no | no | no | no |
+| canSubmitQuotation | no | no | no | yes | no |
+| canViewInvoices | no | yes | no | yes | no |
+| canSubmitInvoice | no | no | no | no | no |
+| canManageInvoices | no | yes | no | no | no |
+| canRecordPayments | no | yes | no | no | no |
+| canApprovePayments | no | yes | no | no | no |
+| canViewBudgets | yes | yes | no | no | no |
+| canManageBudgets | no | yes | no | no | no |
+| canViewReports | no | no | no | no | no |
+| canExportReports | no | no | no | no | no |
+| canManageCategories | no | no | no | no | no |
+| canManageProducts | no | no | no | no | no |
+| canManageUsers | no | no | no | no | yes |
+| canViewSettings | no | no | no | no | yes |
+| canAccessAuditLogs | no | no | no | no | yes |
+
+## Recommended Least-Privilege Matrix
+
+| Permission | PURCHASE_MANAGER | ACCOUNT_MANAGER | INVENTORY_OFFICER | VENDOR | IT_ADMIN |
+| --- | --- | --- | --- | --- | --- |
+| canViewDashboard | yes | yes | yes | yes | no |
+| canViewPurchaseOrders | yes | yes | yes | yes | no |
+| canCreatePurchaseOrders | yes | no | no | no | no |
+| canApprovePurchaseOrders | yes | no | no | no | no |
+| canCancelPurchaseOrders | yes | no | no | no | no |
+| canRejectPurchaseOrders | yes | no | no | no | no |
+| canViewSuppliers | yes | yes | yes | no | no |
+| canManageSuppliers | yes | no | no | no | no |
+| canViewInventory | no | no | yes | no | no |
+| canManageInventory | no | no | yes | no | no |
+| canReceiveGoods | no | no | yes | no | no |
+| canViewReorders | yes | no | yes | no | no |
+| canCreateReorders | no | no | yes | no | no |
+| canViewQuotations | yes | no | no | yes | no |
+| canCreateRFQ | yes | no | no | no | no |
+| canAcceptQuotation | yes | no | no | no | no |
+| canSubmitQuotation | no | no | no | yes | no |
+| canViewInvoices | no | yes | no | yes | no |
+| canSubmitInvoice | no | no | no | yes | no |
+| canManageInvoices | no | yes | no | no | no |
+| canRecordPayments | no | yes | no | no | no |
+| canApprovePayments | no | yes | no | no | no |
+| canViewBudgets | yes | yes | no | no | no |
+| canManageBudgets | no | yes | no | no | no |
+| canViewReports | yes | yes | yes | no | no |
+| canExportReports | yes | yes | no | no | no |
+| canManageCategories | no | no | yes | no | no |
+| canManageProducts | no | no | yes | no | no |
+| canManageUsers | no | no | no | no | yes |
+| canViewSettings | no | no | no | no | yes |
+| canAccessAuditLogs | no | no | no | no | yes |
+
+### Reasons for Differences
+
+Only cells that differ between the current and recommended v2 tables are listed:
+
+- `canViewDashboard` / `IT_ADMIN`: IT administration lands in settings and users rather than business operations.
+- `canViewPurchaseOrders` / `IT_ADMIN`: IT administration does not require business transaction visibility.
+- `canCreatePurchaseOrders` / `INVENTORY_OFFICER`: inventory staff request replenishment through reorders; procurement owns PO creation.
+- `canCancelPurchaseOrders` / `PURCHASE_MANAGER`: procurement owns cancellation of purchase orders.
+- `canRejectPurchaseOrders` / `PURCHASE_MANAGER`: procurement owns rejection of purchase orders, alongside approval.
+- `canReceiveGoods` / `INVENTORY_OFFICER`: inventory staff record physical receipt of goods.
+- `canSubmitInvoice` / `VENDOR`: vendors submit their own invoices.
+- `canViewReports` / `PURCHASE_MANAGER`, `ACCOUNT_MANAGER`, `INVENTORY_OFFICER`: operational reporting is available to internal business roles.
+- `canExportReports` / `PURCHASE_MANAGER`, `ACCOUNT_MANAGER`: exports are limited to roles with procurement or finance reporting needs.
+- `canManageCategories` / `INVENTORY_OFFICER`: inventory staff maintain product categories.
+- `canManageProducts` / `INVENTORY_OFFICER`: inventory staff maintain the product catalog.
+
+## Data Scope
+
+- Every role is limited to records belonging to the authenticated user's organization. Organization identity is derived by the backend from authentication and cannot be supplied or overridden by the client.
+- `VENDOR` is additionally limited to the vendor's own supplier record and that supplier's purchase orders, quotations, and invoices.
+- `VENDOR` can never view quotations or other purchasing data belonging to another vendor.
+- Role permissions do not widen data scope; the backend must enforce both the permission and the applicable organization or supplier filter on every read and write.
+
+## Separation of Duties
+
+- The approver must differ from the creator of the purchase order or other approvable record.
+- Purchase orders above a configurable threshold require a second approval by `ACCOUNT_MANAGER`.
+- The payment approver must differ from the payment recorder.
+- Payments above a configurable threshold require `PURCHASE_MANAGER` co-approval.
+- `IT_ADMIN` cannot change their own role or remove the last active `IT_ADMIN` account.
+- All role changes are audit-logged, including the actor, organization, target user, previous role, new role, and timestamp.
+
+## IT_ADMIN Landing Page
+
+`IT_ADMIN` does not have access to the business dashboard. The defined landing page is the settings and users area, with access to `canViewSettings`, `canManageUsers`, and `canAccessAuditLogs`.
+
+## UI Actions Without Matching Permissions
+
+The following existing UI actions still need implementation or permission wiring:
+
+- Edit a purchase order; the current edit control is disabled, but no permission represents the action.
+- Duplicate a purchase order.
+- View or export purchase-order CSV data; export has no dedicated permission.
+
+## Rule Checks
+
+| Rule | Current frontend result | Finding |
+| --- | --- | --- |
+| The person who creates a PO cannot approve it. | Breaks | `PURCHASE_MANAGER` has both permissions; backend actor comparison is required even when the role has both capabilities. |
+| The person who records a payment cannot approve it. | Breaks | Recording and approval are now separate permissions, but backend actor comparison is still required. |
+| Vendors only see their own POs, quotations, and invoices. | Breaks in the frontend | The frontend must not be treated as the enforcement point; backend supplier and organization filters must apply to every query. |
+| IT_ADMIN manages users and audit logs but has no business-approval powers. | Holds in the v2 role map | IT_ADMIN has settings, user-management, and audit-log access, but no business dashboard or approval permissions. |
+| Nobody can see another organization's data. | Breaks in the frontend | Backend organization scoping must enforce this rule; frontend data isolation is not a security boundary. |
+
+## Appendix A: Current Frontend Matrix (Unchanged)
+
+This appendix records the frontend permission state that existed before v2.
 
 | Permission | PURCHASE_MANAGER | ACCOUNT_MANAGER | INVENTORY_OFFICER | VENDOR | IT_ADMIN |
 | --- | --- | --- | --- | --- | --- |
@@ -27,59 +191,3 @@ The project documentation refers to 19 permission names. `frontend/src/lib/roleC
 | canManageBudgets | no | yes | no | no | no |
 | canManageUsers | no | no | no | no | yes |
 | canAccessAuditLogs | no | no | no | no | yes |
-
-## Recommended Least-Privilege Matrix
-
-| Permission | PURCHASE_MANAGER | ACCOUNT_MANAGER | INVENTORY_OFFICER | VENDOR | IT_ADMIN |
-| --- | --- | --- | --- | --- | --- |
-| canViewDashboard | yes | yes | yes | yes | no |
-| canViewPurchaseOrders | yes | yes | yes | yes | no |
-| canCreatePurchaseOrders | yes | no | no | no | no |
-| canApprovePurchaseOrders | yes | no | no | no | no |
-| canViewSuppliers | yes | no | yes | no | no |
-| canManageSuppliers | yes | no | no | no | no |
-| canViewInventory | no | no | yes | no | no |
-| canManageInventory | no | no | yes | no | no |
-| canViewReorders | yes | no | yes | no | no |
-| canCreateReorders | no | no | yes | no | no |
-| canViewQuotations | yes | no | no | yes | no |
-| canManageQuotations | yes | no | no | yes | no |
-| canViewInvoices | no | yes | no | yes | no |
-| canManageInvoices | no | yes | no | no | no |
-| canApprovePayments | no | yes | no | no | no |
-| canViewBudgets | yes | yes | no | no | no |
-| canManageBudgets | no | yes | no | no | no |
-| canManageUsers | no | no | no | no | yes |
-| canAccessAuditLogs | no | no | no | no | yes |
-
-### Reasons for Differences
-
-- `canViewDashboard` / `IT_ADMIN`: IT administration should not expose business operations by default.
-- `canViewPurchaseOrders` / `IT_ADMIN`: IT administration does not require business transaction visibility.
-- `canCreatePurchaseOrders` / `INVENTORY_OFFICER`: inventory staff should request replenishment through reorders; procurement owns PO creation.
-- `canViewSuppliers` / `ACCOUNT_MANAGER`: finance users do not need supplier-master browsing for their invoice and budget duties.
-- `canViewSuppliers` / `INVENTORY_OFFICER`: inventory staff need supplier visibility to coordinate replenishment.
-- `canViewReorders` / `PURCHASE_MANAGER`: procurement oversight requires visibility into replenishment requests.
-
-## UI Actions Without Matching Permissions
-
-- Receive goods and mark deliveries received.
-- Cancel a purchase order.
-- Edit a purchase order; the current edit control is disabled, but no permission represents the action.
-- Duplicate a purchase order.
-- Reject a purchase order; there is no separate reject permission.
-- Record a payment; it is incorrectly coupled to `canApprovePayments` rather than a recording permission.
-- View or export purchase-order CSV data; export has no permission.
-- View or export budget reports; reporting and export have no dedicated permission.
-- Manage product categories and products through the API surface; no corresponding frontend permission exists.
-- Manage organization/company settings other than the user-management gate; no granular permissions exist.
-
-## Rule Checks
-
-| Rule | Current frontend result | Finding |
-| --- | --- | --- |
-| The person who creates a PO cannot approve it. | Breaks | `PURCHASE_MANAGER` has both `canCreatePurchaseOrders` and `canApprovePurchaseOrders`, and `PurchaseOrderDetail` shows approval controls for any pending PO without comparing the creator with the current user. |
-| The person who records a payment cannot approve it. | Breaks | `App.tsx` uses `canApprovePayments` to open `RecordPaymentForm`; there is no separate record-payment permission or actor separation. |
-| Vendors only see their own POs, quotations, and invoices. | Breaks | The PO, quotation, and invoice views use shared mock collections without filtering by the current vendor or supplier identity. |
-| IT_ADMIN manages users and audit logs but has no business-approval powers. | Holds in the role map | IT_ADMIN has `canManageUsers` and `canAccessAuditLogs`, while PO and payment approval flags are `no`. The extra `canViewSettings` flag is `yes` for IT_ADMIN. |
-| Nobody can see another organization's data. | Breaks in the frontend | The frontend uses shared mock data and has no organization scope on reads; it cannot enforce organization isolation. Backend organization scoping must enforce this rule. |

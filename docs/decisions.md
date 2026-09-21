@@ -394,7 +394,19 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 
 ---
 
+## ADR-021: Permission Matrix v2
 
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** The original frontend permission model used coarse quotation, invoice, and payment permissions and did not define receiving, order rejection/cancellation, reporting, catalog, or settings capabilities.
+
+**Decision:** Adopt the 31-permission v2 matrix in `docs/permission-matrix.md`. Split quotation, invoice, and payment capabilities into separate actions; enforce organization scope for every role and supplier scope for vendors; require separation of duties for approvals and threshold-based co-approvals; and give `IT_ADMIN` a settings/users landing page rather than the business dashboard.
+
+**Consequences:**
+- Positive: Permissions express individual business actions and least privilege more precisely.
+- Positive: Data scope and approval rules are explicit backend authorization requirements.
+- Positive: The historical frontend matrix remains available as an unchanged appendix for migration reference.
+- Negative: Backend guards, query scoping, audit logging, and frontend UX hints must be updated to match the v2 contract.
 
 **Date:** 2026-09-21
 **Status:** Accepted
