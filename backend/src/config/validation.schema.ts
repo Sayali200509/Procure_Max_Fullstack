@@ -14,6 +14,11 @@ export const envValidationSchema = {
     required: false,
     description: 'Supabase project URL',
   },
+  SUPABASE_JWT_SECRET: {
+    type: 'string',
+    required: false,
+    description: 'Legacy Supabase HS256 JWT secret',
+  },
   SUPABASE_ANON_KEY: {
     type: 'string',
     required: false,
