@@ -465,3 +465,19 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 - Positive: Identity, tenant ownership, vendor scope, and audit history have explicit database relationships and indexes.
 - Positive: Local migrations establish the same deny-by-default RLS posture required for Supabase without contacting Supabase.
 - Negative: Vendor-link and role invariants require backend validation when user records are created or changed.
+
+---
+
+## ADR-025: Database Integrity Hardening
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** The initial backend schema foundation needed stronger database guarantees for audit immutability, Supabase-managed credentials, organization-scoped supplier links, monetary precision, and tenant-local identifiers.
+
+**Decision:** Add a new local migration that removes `User.passwordHash`, stores purchase-order totals as `Decimal(14,2)`, enforces lowercase user emails, requires the vendor/supplier link to match the role in both directions, and makes supplier relationships composite on `(id, organizationId)`. Add tenant-scoped uniqueness for inventory SKUs and purchase-order numbers, role and audit timestamp indexes, an `ON DELETE RESTRICT` audit actor foreign key, and an append-only trigger that rejects `UPDATE`, `DELETE`, and `TRUNCATE` with `AuditLog is append-only`. Verify these guarantees with a Docker Postgres integration test; do not modify or run against Supabase.
+
+**Consequences:**
+- Positive: Cross-organization supplier links and invalid role/supplier combinations are rejected by the database.
+- Positive: Audit history cannot be changed or truncated through ordinary database operations, and user credentials remain owned by Supabase Auth.
+- Positive: Monetary values and tenant-local identifiers have explicit database semantics.
+- Negative: Existing data with duplicate tenant-local identifiers, uppercase emails, or invalid vendor links must be remediated before applying the migration.

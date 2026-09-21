@@ -21,22 +21,22 @@ model Organization {
 }
 
 model User {
-  id             String   @id @default(cuid())
-  email          String   @unique
-  passwordHash   String
+  id             String         @id @default(cuid())
+  email          String         @unique
   name           String
   role           UserRole
   supabaseUserId String         @unique
   isActive       Boolean        @default(true)
   organization   Organization @relation(fields: [organizationId], references: [id])
   organizationId String
-  supplier       Supplier?      @relation(fields: [supplierId], references: [id])
+  supplier       Supplier?      @relation(fields: [supplierId, organizationId], references: [id, organizationId])
   supplierId     String?
   auditLogs      AuditLog[]
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
 
   @@index([organizationId])
+  @@index([organizationId, role])
   @@index([supplierId])
 }
 
@@ -49,23 +49,25 @@ model Supplier {
   organization   Organization @relation(fields: [organizationId], references: [id])
   organizationId String
   purchaseOrders PurchaseOrder[]
-  users         User[]
+  users          User[]
   createdAt      DateTime @default(now())
 
+  @@unique([id, organizationId])
   @@index([organizationId])
 }
 
 model PurchaseOrder {
-  id             String   @id @default(cuid())
-  number         String   @unique
-  status         PoStatus @default(PENDING)
-  totalAmount    Float
+  id             String         @id @default(cuid())
+  number         String
+  status         PoStatus       @default(PENDING)
+  totalAmount    Decimal        @db.Decimal(14, 2)
   organization   Organization @relation(fields: [organizationId], references: [id])
   organizationId String
-  supplier       Supplier @relation(fields: [supplierId], references: [id])
+  supplier       Supplier       @relation(fields: [supplierId, organizationId], references: [id, organizationId])
   supplierId     String
   createdAt      DateTime @default(now())
 
+  @@unique([organizationId, number])
   @@index([organizationId])
   @@index([supplierId])
 }
@@ -81,11 +83,12 @@ model InventoryItem {
   createdAt      DateTime @default(now())
 
   @@index([organizationId])
+  @@unique([organizationId, sku])
 }
 
 model AuditLog {
   id             String       @id @default(cuid())
-  actor          User?        @relation(fields: [actorId], references: [id])
+  actor          User?        @relation(fields: [actorId], references: [id], onDelete: Restrict)
   actorId        String?
   organization   Organization @relation(fields: [organizationId], references: [id])
   organizationId String
@@ -99,6 +102,7 @@ model AuditLog {
 
   @@index([actorId])
   @@index([organizationId])
+  @@index([organizationId, timestamp])
   @@index([entity, entityId])
   @@index([timestamp])
 }
