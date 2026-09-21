@@ -449,3 +449,19 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 - Positive: Threshold administration follows separation of duties and least privilege.
 - Positive: Payment visibility is explicit and independently enforceable.
 - Negative: Backend authorization and audit implementations must adopt the new permission names.
+
+---
+
+## ADR-024: Backend Permission and Audit Schema Foundation
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** The backend needs a typed authorization contract and persistence models for Supabase identity, organization membership, supplier-linked vendors, and append-only audit records before guards and endpoints are implemented.
+
+**Decision:** Define the 38 permissions and recommended v2.2 role assignments in `backend/src/auth/permissions.ts`, with a unit test that parses the recommended matrix in `docs/permission-matrix.md` cell by cell. Extend Prisma with Supabase user identity, active organization membership, optional vendor supplier links, and an append-only `AuditLog`; enable PostgreSQL row-level security on every table and revoke `UPDATE` and `DELETE` on `AuditLog` in the local migration.
+
+**Consequences:**
+- Positive: Authorization code is typed and cannot silently drift from the documented matrix.
+- Positive: Identity, tenant ownership, vendor scope, and audit history have explicit database relationships and indexes.
+- Positive: Local migrations establish the same deny-by-default RLS posture required for Supabase without contacting Supabase.
+- Negative: Vendor-link and role invariants require backend validation when user records are created or changed.

@@ -9,13 +9,15 @@ generator client {
 }
 
 model Organization {
-  id        String   @id @default(cuid())
-  name      String
-  createdAt DateTime @default(now())
-  users     User[]
-  suppliers Supplier[]
+  id             String         @id @default(cuid())
+  name           String
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  users          User[]
+  suppliers      Supplier[]
   purchaseOrders PurchaseOrder[]
   inventoryItems InventoryItem[]
+  auditLogs      AuditLog[]
 }
 
 model User {
@@ -24,9 +26,18 @@ model User {
   passwordHash   String
   name           String
   role           UserRole
+  supabaseUserId String         @unique
+  isActive       Boolean        @default(true)
   organization   Organization @relation(fields: [organizationId], references: [id])
   organizationId String
-  createdAt      DateTime @default(now())
+  supplier       Supplier?      @relation(fields: [supplierId], references: [id])
+  supplierId     String?
+  auditLogs      AuditLog[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([organizationId])
+  @@index([supplierId])
 }
 
 model Supplier {
@@ -38,7 +49,10 @@ model Supplier {
   organization   Organization @relation(fields: [organizationId], references: [id])
   organizationId String
   purchaseOrders PurchaseOrder[]
+  users         User[]
   createdAt      DateTime @default(now())
+
+  @@index([organizationId])
 }
 
 model PurchaseOrder {
@@ -51,6 +65,9 @@ model PurchaseOrder {
   supplier       Supplier @relation(fields: [supplierId], references: [id])
   supplierId     String
   createdAt      DateTime @default(now())
+
+  @@index([organizationId])
+  @@index([supplierId])
 }
 
 model InventoryItem {
@@ -62,6 +79,28 @@ model InventoryItem {
   organization   Organization @relation(fields: [organizationId], references: [id])
   organizationId String
   createdAt      DateTime @default(now())
+
+  @@index([organizationId])
+}
+
+model AuditLog {
+  id             String       @id @default(cuid())
+  actor          User?        @relation(fields: [actorId], references: [id])
+  actorId        String?
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  organizationId String
+  action         String
+  entity         String
+  entityId       String
+  before         Json?
+  after          Json?
+  ip             String?
+  timestamp      DateTime     @default(now())
+
+  @@index([actorId])
+  @@index([organizationId])
+  @@index([entity, entityId])
+  @@index([timestamp])
 }
 
 enum UserRole {
