@@ -1,10 +1,10 @@
-# Permission Matrix v2
+# Permission Matrix v2.1
 
 This document defines the backend authorization contract and the frontend permission hints for ProcureMax. Frontend checks are UX gates only; backend authorization remains the security boundary.
 
 ## Permission List
 
-The v2 permission list contains 31 permissions:
+The v2.1 permission list contains 36 permissions:
 
 1. `canViewDashboard`
 2. `canViewPurchaseOrders`
@@ -37,15 +37,20 @@ The v2 permission list contains 31 permissions:
 29. `canManageUsers`
 30. `canViewSettings`
 31. `canAccessAuditLogs`
+32. `canViewProducts`
+33. `canApproveReorders`
+34. `canManageSettings`
+35. `canApproveHighValuePurchaseOrders`
+36. `canCoApproveHighValuePayments`
 
-## Current v2 Matrix
+## Current v2.1 Matrix
 
 This is the role assignment being carried forward into the v2 permission model before the recommended least-privilege adjustments.
 
 | Permission | PURCHASE_MANAGER | ACCOUNT_MANAGER | INVENTORY_OFFICER | VENDOR | IT_ADMIN |
 | --- | --- | --- | --- | --- | --- |
 | canViewDashboard | yes | yes | yes | yes | yes |
-| canViewPurchaseOrders | yes | yes | yes | yes | yes |
+| canViewPurchaseOrders | yes | yes | yes | yes | no |
 | canCreatePurchaseOrders | yes | no | yes | no | no |
 | canApprovePurchaseOrders | yes | no | no | no | no |
 | canCancelPurchaseOrders | no | no | no | no | no |
@@ -75,6 +80,11 @@ This is the role assignment being carried forward into the v2 permission model b
 | canManageUsers | no | no | no | no | yes |
 | canViewSettings | no | no | no | no | yes |
 | canAccessAuditLogs | no | no | no | no | yes |
+| canViewProducts | yes | no | yes | no | no |
+| canApproveReorders | yes | no | no | no | no |
+| canManageSettings | yes | yes | no | no | no |
+| canApproveHighValuePurchaseOrders | no | yes | no | no | no |
+| canCoApproveHighValuePayments | yes | no | no | no | no |
 
 ## Recommended Least-Privilege Matrix
 
@@ -111,13 +121,17 @@ This is the role assignment being carried forward into the v2 permission model b
 | canManageUsers | no | no | no | no | yes |
 | canViewSettings | no | no | no | no | yes |
 | canAccessAuditLogs | no | no | no | no | yes |
+| canViewProducts | yes | no | yes | no | no |
+| canApproveReorders | yes | no | no | no | no |
+| canManageSettings | yes | yes | no | no | no |
+| canApproveHighValuePurchaseOrders | no | yes | no | no | no |
+| canCoApproveHighValuePayments | yes | no | no | no | no |
 
 ### Reasons for Differences
 
-Only cells that differ between the current and recommended v2 tables are listed:
+Only cells that differ between the current and recommended v2.1 tables are listed:
 
 - `canViewDashboard` / `IT_ADMIN`: IT administration lands in settings and users rather than business operations.
-- `canViewPurchaseOrders` / `IT_ADMIN`: IT administration does not require business transaction visibility.
 - `canCreatePurchaseOrders` / `INVENTORY_OFFICER`: inventory staff request replenishment through reorders; procurement owns PO creation.
 - `canCancelPurchaseOrders` / `PURCHASE_MANAGER`: procurement owns cancellation of purchase orders.
 - `canRejectPurchaseOrders` / `PURCHASE_MANAGER`: procurement owns rejection of purchase orders, alongside approval.
@@ -137,16 +151,30 @@ Only cells that differ between the current and recommended v2 tables are listed:
 
 ## Separation of Duties
 
-- The approver must differ from the creator of the purchase order or other approvable record.
-- Purchase orders above a configurable threshold require a second approval by `ACCOUNT_MANAGER`.
-- The payment approver must differ from the payment recorder.
-- Payments above a configurable threshold require `PURCHASE_MANAGER` co-approval.
+- `canApprovePurchaseOrders` may be used only when `approver_id != creator_id`.
+- Reorder approval requires `canApproveReorders` and `approver_id != creator_id`.
+- Purchase orders above the configured threshold require `canApproveHighValuePurchaseOrders` from `ACCOUNT_MANAGER`; the high-value approver must satisfy `approver_id != creator_id`.
+- Payment approval requires `canApprovePayments` and `approver_id != recorder_id`.
+- Payments above the configured threshold require `canCoApproveHighValuePayments` from `PURCHASE_MANAGER`; `co_approver_id != recorder_id` and `co_approver_id != approver_id`.
+- Only `PURCHASE_MANAGER` users with `canManageSettings` may change the purchase-order approval threshold, and only `ACCOUNT_MANAGER` users with `canManageSettings` may change the payment approval threshold.
 - `IT_ADMIN` cannot change their own role or remove the last active `IT_ADMIN` account.
 - All role changes are audit-logged, including the actor, organization, target user, previous role, new role, and timestamp.
+
+### Minimum staffing
+
+If an organization lacks a second eligible user for a required approval, the backend returns a clear error and never bypasses the rule. This staffing requirement and its error behavior must be documented in the admin guide.
+
+### IT_ADMIN safeguards
+
+- User creation and role changes by `IT_ADMIN` are audit-logged.
+- `IT_ADMIN` accounts cannot hold business roles.
+- Every `VENDOR` user must be linked to exactly one supplier record.
 
 ## IT_ADMIN Landing Page
 
 `IT_ADMIN` does not have access to the business dashboard. The defined landing page is the settings and users area, with access to `canViewSettings`, `canManageUsers`, and `canAccessAuditLogs`.
+
+Vendor delivery-status updates are deferred to a later version.
 
 ## UI Actions Without Matching Permissions
 

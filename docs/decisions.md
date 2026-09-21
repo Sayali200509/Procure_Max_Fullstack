@@ -394,6 +394,21 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 
 ---
 
+## ADR-022: Permission Matrix v2.1 Approval Controls
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** The permission matrix needs explicit capabilities for product visibility, reorder approvals, high-value approvals, threshold administration, and staffing safeguards.
+
+**Decision:** Add five permissions to the v2.1 contract: `canViewProducts`, `canApproveReorders`, `canManageSettings`, `canApproveHighValuePurchaseOrders`, and `canCoApproveHighValuePayments`. Product visibility is granted to `PURCHASE_MANAGER` and `INVENTORY_OFFICER`; reorder approval to `PURCHASE_MANAGER`; settings management to `PURCHASE_MANAGER` for purchase-order thresholds and `ACCOUNT_MANAGER` for payment thresholds; high-value purchase-order approval to `ACCOUNT_MANAGER`; and high-value payment co-approval to `PURCHASE_MANAGER`. Enforce distinct actors and minimum staffing in the backend, with no bypass when a second eligible approver is unavailable.
+
+**Consequences:**
+- Positive: Approval responsibilities and threshold ownership are explicit and testable.
+- Positive: Organizations cannot bypass separation-of-duties or minimum-staffing controls.
+- Negative: Organizations may need to add eligible users before high-value transactions can proceed.
+
+---
+
 ## ADR-021: Permission Matrix v2
 
 **Date:** 2026-09-21
