@@ -394,7 +394,34 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 
 ---
 
+## ADR-022: Permission Matrix v2.1 Approval Controls
 
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** The permission matrix needs explicit capabilities for product visibility, reorder approvals, high-value approvals, threshold administration, and staffing safeguards.
+
+**Decision:** Add five permissions to the v2.1 contract: `canViewProducts`, `canApproveReorders`, `canManageSettings`, `canApproveHighValuePurchaseOrders`, and `canCoApproveHighValuePayments`. Product visibility is granted to `PURCHASE_MANAGER` and `INVENTORY_OFFICER`; reorder approval to `PURCHASE_MANAGER`; settings management to `PURCHASE_MANAGER` for purchase-order thresholds and `ACCOUNT_MANAGER` for payment thresholds; high-value purchase-order approval to `ACCOUNT_MANAGER`; and high-value payment co-approval to `PURCHASE_MANAGER`. Enforce distinct actors and minimum staffing in the backend, with no bypass when a second eligible approver is unavailable.
+
+**Consequences:**
+- Positive: Approval responsibilities and threshold ownership are explicit and testable.
+- Positive: Organizations cannot bypass separation-of-duties or minimum-staffing controls.
+- Negative: Organizations may need to add eligible users before high-value transactions can proceed.
+
+---
+
+## ADR-021: Permission Matrix v2
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** The original frontend permission model used coarse quotation, invoice, and payment permissions and did not define receiving, order rejection/cancellation, reporting, catalog, or settings capabilities.
+
+**Decision:** Adopt the 31-permission v2 matrix in `docs/permission-matrix.md`. Split quotation, invoice, and payment capabilities into separate actions; enforce organization scope for every role and supplier scope for vendors; require separation of duties for approvals and threshold-based co-approvals; and give `IT_ADMIN` a settings/users landing page rather than the business dashboard.
+
+**Consequences:**
+- Positive: Permissions express individual business actions and least privilege more precisely.
+- Positive: Data scope and approval rules are explicit backend authorization requirements.
+- Positive: The historical frontend matrix remains available as an unchanged appendix for migration reference.
+- Negative: Backend guards, query scoping, audit logging, and frontend UX hints must be updated to match the v2 contract.
 
 **Date:** 2026-09-21
 **Status:** Accepted
@@ -407,3 +434,18 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 - Positive: Direct connection for migration operations
 - Positive: Follows Supabase best practices
 - Negative: Requires two database URL environment variables
+
+---
+
+## ADR-023: Permission Matrix v2.2 Threshold Ownership
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** The permission matrix needs distinct ownership for purchase-order and payment approval thresholds, plus explicit payment visibility.
+
+**Decision:** Replace `canManageSettings` with `canManagePOApprovalThreshold` for `PURCHASE_MANAGER` and `canManagePaymentApprovalThreshold` for `ACCOUNT_MANAGER`. Add `canViewPayments` for both roles. Every threshold change must be audit-logged with its old and new values.
+
+**Consequences:**
+- Positive: Threshold administration follows separation of duties and least privilege.
+- Positive: Payment visibility is explicit and independently enforceable.
+- Negative: Backend authorization and audit implementations must adopt the new permission names.
