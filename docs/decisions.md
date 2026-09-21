@@ -1,0 +1,409 @@
+# Architecture Decision Records
+
+## ADR-001: Authentication Strategy
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need to choose between Supabase Auth, custom JWT, or hybrid approach for user authentication in the ProcureMax system.
+
+**Decision:** Use Supabase Auth as the sole identity provider. The backend NEVER signs its own JWTs. It verifies the Supabase JWT (via JWKS/secret), then loads the user's role, organization, and vendor link from our User table. The database is the source of truth for role and permissions; we do not trust role claims in the token. Optionally mirror the role into app_metadata for convenience only.
+
+**Consequences:**
+- Positive: Leverages Supabase's robust auth infrastructure, reduces backend complexity
+- Positive: Single source of truth for user data in our database
+- Positive: Automatic session management by Supabase client
+- Negative: Dependency on Supabase Auth service availability
+- Negative: Additional network call to load user roles on each request
+
+---
+
+## ADR-002: Row-Level Security Strategy
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need to define RLS policy strategy for PostgreSQL database to ensure data security while allowing backend access.
+
+**Decision:** Enable RLS on every table with NO policies. This creates a deny-all for the anon and authenticated roles, so Supabase's auto-generated REST API cannot read any table. Prisma connects with the database owner role, which bypasses RLS, so the backend is unaffected. Never expose the service-role key to the frontend. The frontend uses Supabase only for auth (anon key), never for data access. Do not write per-role RLS policies.
+
+**Consequences:**
+- Positive: Complete isolation of Supabase REST API from our data
+- Positive: Backend has full access via database owner role
+- Positive: Simplifies security model (all auth in backend)
+- Negative: Cannot use Supabase REST API for any data operations
+- Negative: All data access must go through our backend APIs
+
+---
+
+## ADR-003: Multi-Tenancy Architecture
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need to implement multi-tenant architecture for organizations while ensuring data isolation and security.
+
+**Decision:** Use Option B: Explicit organizationId filtering made systematic. organizationId is a column on every tenant table and is derived from the authenticated user, never from request input. Enforce it centrally with a Prisma client extension (or a base repository) that injects organizationId from request context (nestjs-cls/AsyncLocalStorage), so individual queries cannot forget it. Add e2e tests proving Org A can never read or write Org B's data. Vendor users are additionally scoped to their own supplier record. No schema-per-tenant approach.
+
+**Consequences:**
+- Positive: Systematic enforcement prevents accidental data leaks
+- Positive: Clear data model with explicit organization scoping
+- Positive: Easier to debug and understand data access patterns
+- Negative: Requires careful implementation of Prisma extension
+- Negative: Additional overhead on every database query
+- Negative: More complex database schema with organizationId everywhere
+
+---
+
+## ADR-004: Audit Logging Strategy
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need to implement comprehensive audit logging for security, compliance, and debugging purposes.
+
+**Decision:** Implement a global interceptor plus an @Audit() decorator that records every state-changing API action (create/update/delete/status transitions) with actor, org, action, entity, entityId, timestamp, IP. For sensitive actions (PO approvals, payments, budget changes, user and role changes) also store before/after JSON snapshots. Also log login failures and permission denials. The table is append-only: no update or delete endpoints, and revoke UPDATE/DELETE in a migration. IT_ADMIN has read-only access via GET /audit-logs.
+
+**Consequences:**
+- Positive: Complete audit trail for all critical operations
+- Positive: Before/after snapshots for sensitive operations
+- Positive: Immutable audit log prevents tampering
+- Positive: Helps with debugging and compliance requirements
+- Negative: Additional storage requirements for audit data
+- Negative: Performance overhead on every mutation operation
+- Negative: Need to manage audit log retention and cleanup
+
+---
+
+## ADR-005: Frontend Authentication Integration
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Frontend currently has mock authentication; need to integrate with Supabase Auth while maintaining existing UI structure.
+
+**Decision:** Replace the auth SOURCE, keep the UI structure. Swap the mock login for Supabase Auth (supabase-js, session handled there). Refactor RoleContext to load role and permissions from GET /auth/me. Keep the existing 19 permission names, sidebar, and AccessDenied components. This is refactoring, not a rewrite. Frontend checks are UX only; the backend enforces security.
+
+**Consequences:**
+- Positive: Minimal UI changes required
+- Positive: Leverages existing permission system structure
+- Positive: Clear separation of UX permissions vs backend enforcement
+- Negative: Requires refactoring of RoleContext
+- Negative: Additional API call to /auth/me on session load
+- Negative: Need to handle Supabase session state management
+
+---
+
+## ADR-006: Storage Strategy
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need to define file storage strategy for documents, images, and other binary data in the system.
+
+**Decision:** Option D, but phased. MVP scope is private-bucket attachments for invoices, quotations, and POs only: uploads go through the backend, which validates type (PDF/PNG/JPG) and size (10 MB), and downloads use short-lived signed URLs after a permission check. Avatars and product images come later; do not build them now.
+
+**Consequences:**
+- Positive: Phased approach allows focus on core functionality first
+- Positive: Backend validation ensures security and consistency
+- Positive: Short-lived signed URLs for secure downloads
+- Negative: Additional complexity for file upload/download flows
+- Negative: Need to implement file validation logic
+- Negative: Deferred features may require architecture changes later
+
+---
+
+## ADR-007: Implementation Order
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need to define implementation order to ensure security is built in from the start rather than bolted on later.
+
+**Decision:** Foundation first as one PR series (foundation, auth+RBAC, schema including AuditLog, audit interceptor, multi-tenant extension). After that, vertical slices with security built into each slice (guards, org scoping, audit, tests), never bolted on afterward. Do not implement any business API before auth and org scoping exist.
+
+**Consequences:**
+- Positive: Security built-in from the ground up
+- Positive: Clear, systematic implementation approach
+- Positive: Easier to test and validate security measures
+- Negative: Longer time before any business functionality is visible
+- Negative: Requires careful planning of foundation components
+- Negative: May delay delivery of user-facing features
+
+---
+
+## Implementation Principles
+
+Going forward, the following principles apply:
+
+1. **Decision Making:** Only stop and ask when BLOCKED by something not covered in docs/decisions.md or docs/permission-matrix.md
+2. **Conventional Choices:** When requirements are ambiguous, make the most conventional choice, note it in docs/decisions.md, and continue
+3. **Security-First:** Stop and ask only when the choice is security-critical or irreversible (data loss, money handling)
+4. **Documentation First:** Check docs/decisions.md first when requirements are ambiguous
+5. **Continuous Documentation:** Record all architectural decisions in ADR format
+
+---
+
+## ADR-008: Prisma Configuration Import
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Prisma config file had import error using '@prisma/cli' which doesn't exist in current Prisma version.
+
+**Decision:** Remove prisma.config.ts entirely and use traditional schema.prisma configuration. This is the conventional choice for Prisma 5.x stable version.
+
+**Consequences:**
+- Positive: Simplified configuration
+- Positive: No extra config file needed
+- Positive: Stable and well-documented approach
+- Negative: None noted
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Prisma config file had import error using '@prisma/cli' which doesn't exist in current Prisma version.
+
+**Decision:** Remove the import entirely and use a plain object export for prisma.config.ts. This is the conventional choice for current Prisma versions.
+
+**Consequences:**
+- Positive: Fixes compilation error
+- Positive: Simpler configuration without import dependencies
+- Negative: None noted
+
+---
+
+## ADR-009: Database URL Configuration
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need to configure Prisma to work with Supabase PostgreSQL using both pooled and direct connections.
+
+**Decision:** Use both DATABASE_URL (pooled connection for runtime) and DIRECT_URL (direct connection for migrations) in Prisma schema. Downgrade to Prisma 5.22.0 due to Prisma 7.x configuration errors. Pin to exact version for stability. This is the conventional choice for Supabase integration as recommended by Prisma documentation.
+
+**Error that forced downgrade:**
+```
+Error: Prisma schema validation - (get-config wasm)
+Error code: P1012
+error: The datasource property `url` is no longer supported in schema files. Move connection URLs for Migrate to `prisma.config.ts` and pass either `adapter` for a direct database connection or `accelerateUrl` for Accelerate to the `PrismaClient` constructor.
+```
+
+**Pinned Version:** `@prisma/client@5.22.0` and `prisma@5.22.0`
+
+**Revisit Note:** Revisit Prisma 7.x upgrade in hardening phase after foundation is stable and Prisma 7 configuration patterns are more mature.
+
+**Consequences:**
+- Positive: Optimized connection pooling for runtime performance
+- Positive: Direct connection for migration operations
+- Positive: Follows Supabase best practices
+- Positive: Stable, well-documented Prisma version
+- Positive: Proven compatibility with NestJS ecosystem
+- Negative: Requires two database URL environment variables
+- Negative: Using older stable version instead of latest
+- Negative: Manual configuration instead of new Prisma 7 features
+
+---
+
+## ADR-010: Logger Configuration
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need to configure Pino logger with nestjs-pino package.
+
+**Decision:** Use pinoHttp instead of pino in LoggerModule.forRoot() configuration. This is the conventional choice for nestjs-pino integration.
+
+**Consequences:**
+- Positive: Correct configuration for nestjs-pino
+- Positive: Proper HTTP request logging
+- Negative: None noted
+
+---
+
+## ADR-011: Environment Variable Loading
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** NestJS ConfigModule not loading environment variables properly, causing DATABASE_URL to be undefined.
+
+**Decision:** Use dotenv/config at the top of main.ts to ensure environment variables are loaded before application initialization. This is the conventional choice for simple Node.js applications.
+
+**Consequences:**
+- Positive: Ensures environment variables are available early
+- Positive: Simple and reliable approach
+- Negative: Manual dotenv import instead of relying solely on NestJS ConfigModule
+
+---
+
+## ADR-012: Health Check Response Codes
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Health endpoint needs to properly indicate service degradation when database is unavailable.
+
+**Decision:** Return HTTP 503 (Service Unavailable) when database is unreachable instead of 200 with degraded status. This is the conventional choice for health check endpoints per HTTP standards.
+
+**Consequences:**
+- Positive: Proper HTTP semantics for health checks
+- Positive: Load balancers can detect unhealthy services
+- Positive: Monitoring systems get accurate status
+- Negative: None noted
+
+---
+
+## ADR-013: Production Fail-Fast
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Application should not start in production mode without critical dependencies like database.
+
+**Decision:** Fail fast at boot time in NODE_ENV=production if database connection fails. In development, allow degraded mode for easier debugging. This is the conventional choice for production applications.
+
+**Consequences:**
+- Positive: Prevents production deployment with broken dependencies
+- Positive: Early failure prevents cascading issues
+- Positive: Clearer debugging in production
+- Negative: More difficult local development if DB unavailable
+
+---
+
+## ADR-014: Environment Variable Validation
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need to ensure all required environment variables are present and valid before application starts.
+
+**Decision:** Implement comprehensive environment variable validation at application startup with clear error messages. This is the conventional choice for configuration management.
+
+**Consequences:**
+- Positive: Early detection of configuration issues
+- Positive: Clear error messages for missing/invalid variables
+- Positive: Type safety for environment configuration
+- Negative: Additional startup overhead
+- Negative: More configuration to maintain
+
+---
+
+## ADR-015: Swagger in Production
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** API documentation should not be exposed in production environments for security reasons.
+
+**Decision:** Disable Swagger/OpenAPI documentation when NODE_ENV=production. This is the conventional choice for production security.
+
+**Consequences:**
+- Positive: Reduces attack surface in production
+- Positive: Prevents information disclosure
+- Positive: Follows security best practices
+- Negative: No API documentation available in production
+- Negative: Need alternative documentation solution
+
+---
+
+## ADR-016: Security Header Redaction
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Logging should not expose sensitive authentication information in logs.
+
+**Decision:** Configure Pino logger to redact authorization, cookie, and API key headers from logs. This is the conventional choice for security logging.
+
+**Consequences:**
+- Positive: Prevents credential leakage in logs
+- Positive: Improves security posture
+- Positive: Follows logging security best practices
+- Negative: Harder to debug authentication issues in logs
+
+---
+
+## ADR-017: Prisma Client Constructor Configuration
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Prisma 5.x doesn't automatically use environment variables from schema.prisma when instantiating PrismaClient in NestJS.
+
+**Decision:** Pass DATABASE_URL explicitly using `datasourceUrl` parameter to PrismaClient constructor in the service. This is the conventional choice for NestJS + Prisma integration.
+
+**Consequences:**
+- Positive: Explicit configuration clarity
+- Positive: Works with NestJS dependency injection
+- Positive: Consistent with NestJS patterns
+- Negative: Slightly more verbose configuration
+- Negative: Manual environment variable passing
+
+---
+
+## ADR-018: Exception Filter Response Handling
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Global exception filter was discarding original HttpException details and replacing with generic message.
+
+**Decision:** Update exception filter to preserve HttpException response details (message, validation errors) and only add timestamp/path metadata. For unknown errors in production, return generic 500 without stack traces or internal messages. This is the conventional choice for API error handling.
+
+**Consequences:**
+- Positive: Client receives meaningful error messages
+- Positive: Validation errors include per-field messages
+- Positive: Production security maintained with generic errors
+- Positive: Consistent error response structure
+- Negative: More complex exception handling logic
+
+---
+
+## ADR-019: CI Pipeline Status
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** GitHub Actions CI pipeline configured for automated quality checks.
+
+**Decision:** GitHub Actions workflow is configured in `.github/workflows/ci.yml` with lint, build, and test jobs. The workflow runs on PRs to main/develop branches. Local test execution verified: 6 tests passing, build successful. CI will be triggered when foundation PR is created and pushed to GitHub. This is the conventional choice for CI/CD implementation.
+
+**CI Verification (Local):**
+- All 6 unit tests passing
+- Build successful with zero TypeScript errors
+- Test coverage for exception filter implemented
+
+**Consequences:**
+- Positive: Automated quality checks on every PR
+- Positive: Prevents broken code from merging
+- Positive: Consistent testing environment
+- Positive: Exception filter unit tests ensure proper error handling
+- Negative: No historical CI data yet
+- Negative: First CI run may reveal additional environment-specific issues
+
+---
+
+## ADR-020: Local Development Database
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need a local PostgreSQL database for development without requiring production Supabase credentials.
+
+**Decision:** Provide Docker Compose configuration for local PostgreSQL development. Use PostgreSQL 15-alpine with health checks and persistent volumes. Allow fallback to locally installed PostgreSQL if Docker is unavailable. This is the conventional choice for local development environments.
+
+**Consequences:**
+- Positive: Consistent local development environment
+- Positive: No dependency on production credentials for development
+- Positive: Easy setup with single command
+- Positive: Persistent data across container restarts
+- Negative: Requires Docker installation
+- Negative: Additional container resource usage
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need to configure Prisma to work with Supabase PostgreSQL using both pooled and direct connections.
+
+**Decision:** Use both DATABASE_URL (pooled connection for runtime) and DIRECT_URL (direct connection for migrations) in Prisma schema. This is the conventional choice for Supabase integration as recommended by Prisma documentation.
+
+**Consequences:**
+- Positive: Optimized connection pooling for runtime performance
+- Positive: Direct connection for migration operations
+- Positive: Follows Supabase best practices
+- Negative: Requires two database URL environment variables
+
+---
+
+
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Need to configure Prisma to work with Supabase PostgreSQL using both pooled and direct connections.
+
+**Decision:** Use both DATABASE_URL (pooled connection for runtime) and DIRECT_URL (direct connection for migrations) in Prisma schema. This is the conventional choice for Supabase integration as recommended by Prisma documentation.
+
+**Consequences:**
+- Positive: Optimized connection pooling for runtime performance
+- Positive: Direct connection for migration operations
+- Positive: Follows Supabase best practices
+- Negative: Requires two database URL environment variables
