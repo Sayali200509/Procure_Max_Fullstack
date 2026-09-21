@@ -1,98 +1,182 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# ProcureMax Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+NestJS backend for ProcureMax industrial purchase management SaaS.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Prerequisites
 
-## Description
+- Node.js 20+
+- PostgreSQL 15+ (or Docker)
+- npm
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
+## Installation
 
 ```bash
-$ npm install
+npm install
 ```
 
-## Compile and run the project
+## Database Setup
+
+### Option 1: Docker Compose (Recommended for Local Development)
+
+1. Start PostgreSQL using Docker Compose:
+```bash
+docker-compose up -d
+```
+
+2. Verify the database is running:
+```bash
+docker-compose ps
+```
+
+### Option 2: Local PostgreSQL Installation
+
+If you have PostgreSQL installed locally, update your `.env` file with your connection details:
+```env
+DATABASE_URL=postgresql://your_user:your_password@localhost:5432/procuremax_dev
+DIRECT_URL=postgresql://your_user:your_password@localhost:5432/procuremax_dev
+```
+
+## Prisma Migration Workflow
+
+This project uses Prisma for database management with a structured migration workflow:
+
+### Local Development (`prisma migrate dev`)
+
+When making schema changes in `prisma/schema.prisma`:
+
+1. Create and apply a new migration locally:
+```bash
+npx prisma migrate dev --name your_migration_name
+```
+
+This command:
+- Creates a new migration file in `prisma/migrations/`
+- Applies the migration to your local database
+- Regenerates the Prisma Client
+
+2. Commit the migration files to the repository (they are version-controlled):
+```bash
+git add prisma/migrations/
+git commit -m "Add migration: your_migration_name"
+```
+
+### Production/Staging Deployment (`prisma migrate deploy`)
+
+When deploying to staging or production:
+
+1. Ensure the `DATABASE_URL` and `DIRECT_URL` environment variables are set correctly for the target environment
+2. Apply all pending migrations (does not create new migrations):
+```bash
+npx prisma migrate deploy
+```
+
+This command:
+- Reads all migration files from `prisma/migrations/`
+- Applies only migrations that haven't been applied yet
+- Is safe to run multiple times (idempotent)
+- Used in CI/CD pipelines and deployment scripts
+
+### Supabase Configuration
+
+For Supabase deployment, ensure your `.env` has:
+
+```env
+DATABASE_URL=postgresql://postgres:[YOUR-PASSWORD]@db.[YOUR-PROJECT-REF].supabase.co:5432/postgres
+DIRECT_URL=postgresql://postgres:[YOUR-PASSWORD]@db.[YOUR-PROJECT-REF].supabase.co:5432/postgres
+```
+
+Use the pooled connection string for `DATABASE_URL` and direct connection for `DIRECT_URL`.
+
+## Running the Application
 
 ```bash
-# development
-$ npm run start
+# Development mode with hot reload
+npm run start:dev
 
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+# Production build
+npm run build
+npm run start:prod
 ```
 
-## Run tests
+The application will start on `http://localhost:8080/api`
+
+## API Documentation
+
+Swagger documentation is available in development mode at:
+`http://localhost:8080/api/docs`
+
+Swagger is disabled in production for security reasons.
+
+## Environment Variables
+
+See `.env.example` for required environment variables:
+
+- `DATABASE_URL`: PostgreSQL connection URL (pooled)
+- `DIRECT_URL`: PostgreSQL connection URL (direct for migrations)
+- `SUPABASE_URL`: Supabase project URL
+- `SUPABASE_ANON_KEY`: Supabase anonymous key
+- `SUPABASE_SERVICE_ROLE_KEY`: Supabase service role key
+- `JWT_SECRET`: JWT secret key (minimum 32 characters)
+- `PORT`: Server port (default: 8080)
+- `NODE_ENV`: Environment (development/production/test)
+- `CORS_ORIGINS`: Comma-separated list of allowed CORS origins
+
+## Testing
 
 ```bash
-# unit tests
-$ npm run test
+# Unit tests
+npm test
 
-# e2e tests
-$ npm run test:e2e
+# E2E tests
+npm run test:e2e
 
-# test coverage
-$ npm run test:cov
+# Test coverage
+npm run test:cov
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Code Quality
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+# Linting
+npm run lint
+
+# Auto-fix linting issues
+npm run lint -- --fix
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## Health Check
 
-## Resources
+The application provides a health check endpoint:
+```bash
+curl http://localhost:8080/api/health
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+Returns:
+- `200` with `status: "ok"` when database is connected
+- `503` with `status: "unhealthy"` when database is unavailable
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## Security Features
 
-## Support
+- **Environment Validation**: Fails boot if required environment variables are missing in production
+- **Production Fail-Fast**: Application fails to start in production if database is unreachable
+- **Security Headers**: Helmet middleware for security headers
+- **CORS**: Configured with explicit allowlist
+- **Logging**: Pino logger with sensitive header redaction
+- **Exception Handling**: Global exception filter with production-safe error messages
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## CI/CD
 
-## Stay in touch
+GitHub Actions workflow runs on pull requests to main/develop branches:
+- Linting
+- Building
+- Testing
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+See `.github/workflows/ci.yml` for details.
+
+## Architecture Decisions
+
+See `docs/decisions.md` for detailed architectural decision records (ADRs).
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+UNLICENSED
