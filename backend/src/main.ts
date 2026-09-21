@@ -61,4 +61,11 @@ async function bootstrap() {
     );
   }
 }
-bootstrap();
+bootstrap().catch((error: unknown) => {
+  const logger = new Logger('Bootstrap');
+  logger.error(
+    'Application failed to start',
+    error instanceof Error ? error.stack : String(error),
+  );
+  process.exitCode = 1;
+});

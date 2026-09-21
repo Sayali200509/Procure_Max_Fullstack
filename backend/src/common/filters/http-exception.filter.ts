@@ -20,6 +20,10 @@ interface ErrorResponse {
   database?: string;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
   private readonly logger = new Logger(HttpExceptionFilter.name);
@@ -45,17 +49,20 @@ export class HttpExceptionFilter implements ExceptionFilter {
       const exceptionResponse = exception.getResponse();
 
       // Handle object responses (including validation errors and custom responses)
-      if (typeof exceptionResponse === 'object' && exceptionResponse !== null) {
+      if (isRecord(exceptionResponse)) {
         // Preserve the entire response object, adding our metadata
         errorResponse = {
           ...exceptionResponse,
           ...errorResponse,
-        } as ErrorResponse;
+        };
       } else {
         // Handle string responses
         errorResponse = {
           ...errorResponse,
-          message: exceptionResponse as string,
+          message:
+            typeof exceptionResponse === 'string'
+              ? exceptionResponse
+              : 'Http Exception',
         };
       }
     } else {

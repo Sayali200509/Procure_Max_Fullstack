@@ -175,7 +175,7 @@ See `.github/workflows/ci.yml` for details.
 
 ## Architecture Decisions
 
-See `docs/decisions.md` for detailed architectural decision records (ADRs).
+See `../docs/decisions.md` for detailed architectural decision records (ADRs).
 
 ## License
 
