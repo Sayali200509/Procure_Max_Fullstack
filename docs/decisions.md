@@ -318,6 +318,7 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 **Consequences:**
 - Positive: Explicit configuration clarity
 - Positive: Works with NestJS dependency injection
+
 - Positive: Consistent with NestJS patterns
 - Negative: Slightly more verbose configuration
 - Negative: Manual environment variable passing
@@ -481,3 +482,33 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 - Positive: Audit history cannot be changed or truncated through ordinary database operations, and user credentials remain owned by Supabase Auth.
 - Positive: Monetary values and tenant-local identifiers have explicit database semantics.
 - Negative: Existing data with duplicate tenant-local identifiers, uppercase emails, or invalid vendor links must be remediated before applying the migration.
+
+---
+
+## ADR-026: Supabase JWT Authentication Guard
+
+**Date:** 2026-09-21
+**Status:** Accepted
+**Context:** Backend routes need a single authentication boundary before role, permission, and tenant-scoping work is added.
+
+**Decision:** Register a global `JwtAuthGuard` using `jose`. Verify Supabase JWTs against the project JWKS with ES256 or RS256, optionally accepting legacy HS256 when `SUPABASE_JWT_SECRET` is configured. Require the Supabase issuer, the `authenticated` audience, and a valid expiry. Resolve the authenticated identity by `sub` against the local `User` table, reject missing or inactive users, and take role and tenant fields only from that row. Store the resulting identity in both `request.user` and `nestjs-cls`. Routes opt out explicitly with `@Public()`; health and non-production Swagger documentation are public.
+
+**Consequences:**
+- Positive: All routes are denied by default and local authorization data cannot be overridden by token claims.
+- Positive: Request context is ready for later authorization and organization-scoping work.
+- Negative: Authenticated requests depend on JWKS availability when the JWKS cache is cold.
+
+---
+
+## ADR-027: JWT Verification Hardening
+
+**Date:** 2026-09-22
+**Status:** Accepted
+**Context:** JWT authentication must support Supabase signing modes without accepting algorithm confusion or weak production configuration.
+
+**Decision:** Verify only HS256 with the configured Supabase JWT secret or ES256/RS256 with Supabase JWKS, apply a five-second clock tolerance, require `SUPABASE_URL` in production, and treat database identity as authoritative for the authenticated role.
+
+**Consequences:**
+- Positive: Rejects unsigned and key-confusion tokens while tolerating small clock skew.
+- Positive: Prevents production startup without the Supabase issuer configuration.
+- Negative: Requires synchronized configuration and modest clock accuracy across environments.

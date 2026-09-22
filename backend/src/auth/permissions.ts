@@ -49,6 +49,8 @@ export enum Role {
   IT_ADMIN = 'IT_ADMIN',
 }
 
+export type UserRole = `${Role}`;
+
 export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   [Role.PURCHASE_MANAGER]: [
     'canViewDashboard',
