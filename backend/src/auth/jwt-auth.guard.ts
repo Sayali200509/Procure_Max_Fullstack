@@ -16,10 +16,11 @@ import {
 } from 'jose';
 import { PrismaService } from '../prisma/prisma.service';
 import { IS_PUBLIC_KEY } from './public.decorator';
+import type { UserRole } from './permissions';
 
 export interface AuthenticatedUser {
   userId: string;
-  role: string;
+  role: UserRole;
   organizationId: string;
   supplierId: string | null;
 }
@@ -82,6 +83,7 @@ export class JwtAuthGuard implements CanActivate {
             algorithms: ['HS256'],
             issuer: this.issuer,
             audience: 'authenticated',
+            clockTolerance: '5s',
           },
         ));
       } else if ((alg === 'ES256' || alg === 'RS256') && this.jwks) {
@@ -89,6 +91,7 @@ export class JwtAuthGuard implements CanActivate {
           algorithms: ['ES256', 'RS256'],
           issuer: this.issuer,
           audience: 'authenticated',
+          clockTolerance: '5s',
         }));
       } else {
         throw new Error('Unsupported JWT algorithm');

@@ -318,6 +318,7 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 **Consequences:**
 - Positive: Explicit configuration clarity
 - Positive: Works with NestJS dependency injection
+
 - Positive: Consistent with NestJS patterns
 - Negative: Slightly more verbose configuration
 - Negative: Manual environment variable passing
@@ -496,3 +497,18 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 - Positive: All routes are denied by default and local authorization data cannot be overridden by token claims.
 - Positive: Request context is ready for later authorization and organization-scoping work.
 - Negative: Authenticated requests depend on JWKS availability when the JWKS cache is cold.
+
+---
+
+## ADR-027: JWT Verification Hardening
+
+**Date:** 2026-09-22
+**Status:** Accepted
+**Context:** JWT authentication must support Supabase signing modes without accepting algorithm confusion or weak production configuration.
+
+**Decision:** Verify only HS256 with the configured Supabase JWT secret or ES256/RS256 with Supabase JWKS, apply a five-second clock tolerance, require `SUPABASE_URL` in production, and treat database identity as authoritative for the authenticated role.
+
+**Consequences:**
+- Positive: Rejects unsigned and key-confusion tokens while tolerating small clock skew.
+- Positive: Prevents production startup without the Supabase issuer configuration.
+- Negative: Requires synchronized configuration and modest clock accuracy across environments.

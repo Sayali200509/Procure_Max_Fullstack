@@ -1,5 +1,11 @@
 import { Reflector } from '@nestjs/core';
-import { generateKeyPair, SignJWT, type KeyLike } from 'jose';
+import {
+  exportSPKI,
+  generateKeyPair,
+  SignJWT,
+  UnsecuredJWT,
+  type KeyLike,
+} from 'jose';
 import { ClsService } from 'nestjs-cls';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { Public } from './public.decorator';
@@ -15,7 +21,10 @@ describe('JwtAuthGuard', () => {
   };
   let privateKey: KeyLike;
   let publicKey: KeyLike;
+  let publicKeyPem: string;
   let guard: JwtAuthGuard;
+  let prisma: { user: { findUnique: jest.Mock } };
+  let createGuard: (jwtSecret?: string) => void;
   let request: { headers: { authorization?: string }; user?: unknown };
   let clsSet: jest.Mock;
 
@@ -39,6 +48,15 @@ describe('JwtAuthGuard', () => {
       .setExpirationTime(expiration)
       .sign(signingKey);
 
+  const hs256TokenFor = async (secret: string) =>
+    new SignJWT({ sub: 'supabase-user-1' })
+      .setProtectedHeader({ alg: 'HS256' })
+      .setIssuedAt()
+      .setIssuer(issuer)
+      .setAudience('authenticated')
+      .setExpirationTime('1h')
+      .sign(new TextEncoder().encode(secret));
+
   const expectUnauthorized = async (promise: Promise<unknown>) => {
     await expect(promise).rejects.toMatchObject({
       status: 401,
@@ -48,25 +66,34 @@ describe('JwtAuthGuard', () => {
 
   beforeAll(async () => {
     ({ privateKey, publicKey } = await generateKeyPair('ES256'));
+    publicKeyPem = await exportSPKI(publicKey);
   });
 
   beforeEach(() => {
     clsSet = jest.fn();
     request = { headers: {} };
-    guard = new JwtAuthGuard(
-      {
-        get: (key: string) =>
-          key === 'SUPABASE_URL' ? 'https://example.supabase.co' : undefined,
-      } as never,
-      {
-        user: { findUnique: jest.fn().mockResolvedValue(user) },
-      } as never,
-      { set: clsSet } as unknown as ClsService,
-      new Reflector(),
-    );
-    (guard as unknown as { jwks: jest.Mock }).jwks = jest
-      .fn()
-      .mockResolvedValue(publicKey);
+    prisma = {
+      user: { findUnique: jest.fn().mockResolvedValue(user) },
+    };
+    createGuard = (jwtSecret?: string) => {
+      guard = new JwtAuthGuard(
+        {
+          get: (key: string) =>
+            key === 'SUPABASE_URL'
+              ? 'https://example.supabase.co'
+              : key === 'SUPABASE_JWT_SECRET'
+                ? jwtSecret
+                : undefined,
+        } as never,
+        prisma as never,
+        { set: clsSet } as unknown as ClsService,
+        new Reflector(),
+      );
+      (guard as unknown as { jwks: jest.Mock }).jwks = jest
+        .fn()
+        .mockResolvedValue(publicKey);
+    };
+    createGuard();
   });
 
   it('allows a valid token and stores database identity in request and CLS', async () => {
@@ -127,10 +154,39 @@ describe('JwtAuthGuard', () => {
     await expectUnauthorized(guard.canActivate(contextFor()));
   });
 
+  it('allows a valid HS256 token when the Supabase JWT secret is configured', async () => {
+    createGuard('test-jwt-secret');
+    request.headers.authorization = `Bearer ${await hs256TokenFor('test-jwt-secret')}`;
+
+    await expect(guard.canActivate(contextFor())).resolves.toBe(true);
+  });
+
+  it('rejects an HS256 token when no secret is configured', async () => {
+    request.headers.authorization = `Bearer ${await hs256TokenFor('test-jwt-secret')}`;
+
+    await expectUnauthorized(guard.canActivate(contextFor()));
+  });
+
+  it('rejects an HS256 token signed with the public key as the secret', async () => {
+    createGuard('test-jwt-secret');
+    request.headers.authorization = `Bearer ${await hs256TokenFor(publicKeyPem)}`;
+
+    await expectUnauthorized(guard.canActivate(contextFor()));
+  });
+
+  it('rejects an unsigned token', async () => {
+    request.headers.authorization = `Bearer ${new UnsecuredJWT({
+      sub: 'supabase-user-1',
+    })
+      .setIssuer(issuer)
+      .setAudience('authenticated')
+      .setExpirationTime('1h')
+      .encode()}`;
+
+    await expectUnauthorized(guard.canActivate(contextFor()));
+  });
+
   it('rejects an unknown user with 403', async () => {
-    const prisma = (
-      guard as unknown as { prisma: { user: { findUnique: jest.Mock } } }
-    ).prisma;
     prisma.user.findUnique.mockResolvedValueOnce(null);
     request.headers.authorization = `Bearer ${await tokenFor()}`;
 
@@ -140,9 +196,6 @@ describe('JwtAuthGuard', () => {
   });
 
   it('rejects an inactive user with 403', async () => {
-    const prisma = (
-      guard as unknown as { prisma: { user: { findUnique: jest.Mock } } }
-    ).prisma;
     prisma.user.findUnique.mockResolvedValueOnce({ ...user, isActive: false });
     request.headers.authorization = `Bearer ${await tokenFor()}`;
 
