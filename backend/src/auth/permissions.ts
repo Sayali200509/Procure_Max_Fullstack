@@ -40,6 +40,7 @@ export const PERMISSIONS = [
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];
+export type PermissionName = Permission;
 
 export enum Role {
   PURCHASE_MANAGER = 'PURCHASE_MANAGER',

@@ -112,6 +112,8 @@ export class JwtAuthGuard implements CanActivate {
       where: { supabaseUserId: payload.sub },
       select: {
         id: true,
+        email: true,
+        name: true,
         role: true,
         organizationId: true,
         supplierId: true,

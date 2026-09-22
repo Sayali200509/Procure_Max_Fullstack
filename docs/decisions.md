@@ -512,3 +512,18 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 - Positive: Rejects unsigned and key-confusion tokens while tolerating small clock skew.
 - Positive: Prevents production startup without the Supabase issuer configuration.
 - Negative: Requires synchronized configuration and modest clock accuracy across environments.
+
+---
+
+## ADR-028: Global Permission Authorization
+
+**Date:** 2026-09-22
+**Status:** Accepted
+**Context:** Authenticated routes need backend-enforced role permissions while preserving explicitly public and authentication-only endpoints.
+
+**Decision:** Add a compile-time checked `@RequirePermissions()` decorator backed by the v2.2 permission names and register `PermissionsGuard` globally after `JwtAuthGuard`. Public routes bypass both guards, authentication-only routes such as `/auth/me` bypass only permission checks, and every other route requires permission metadata. The guard requires every declared permission, returns generic authorization errors, and `/auth/me` exposes the database identity plus the exact `ROLE_PERMISSIONS` array for the authenticated role.
+
+**Consequences:**
+- Positive: Permission enforcement is centralized and defaults to denial for unannotated protected routes.
+- Positive: Role permissions remain defined in one typed backend map and are not sourced from JWT claims.
+- Negative: Every new protected route must explicitly declare its required permissions or authentication-only intent.
