@@ -41,6 +41,15 @@ describe('PermissionsGuard', () => {
     expect(() => guard.canActivate(contextFor())).toThrow(ForbiddenException);
   });
 
+  it('rejects a route with empty permission metadata', () => {
+    const handler = () => undefined;
+    RequirePermissions()(handler);
+
+    expect(() => guard.canActivate(contextFor(handler))).toThrow(
+      ForbiddenException,
+    );
+  });
+
   it('allows a public route without a token', () => {
     request = {};
     const handler = () => undefined;

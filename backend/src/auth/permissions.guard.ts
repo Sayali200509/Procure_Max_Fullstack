@@ -46,7 +46,7 @@ export class PermissionsGuard implements CanActivate {
       PermissionName[] | undefined
     >(PERMISSIONS_KEY, [context.getHandler(), context.getClass()]);
 
-    if (!requiredPermissions) {
+    if (!requiredPermissions || requiredPermissions.length === 0) {
       throw new ForbiddenException('Forbidden');
     }
 
