@@ -527,3 +527,40 @@ error: The datasource property `url` is no longer supported in schema files. Mov
 - Positive: Permission enforcement is centralized and defaults to denial for unannotated protected routes.
 - Positive: Role permissions remain defined in one typed backend map and are not sourced from JWT claims.
 - Negative: Every new protected route must explicitly declare its required permissions or authentication-only intent.
+
+## 2026-10-13 - Basic working backend: Express + SQLite + JWT (replaces NestJS foundation for now)
+
+**Context.** The UI was complete but every module ran on in-memory mock data. The NestJS/Prisma/Supabase
+foundation had auth guards and a health check only, needed Postgres + Supabase to run, and had no business endpoints.
+
+**Decision.** Added a small, self-contained backend in `backend/` (Express, SQLite via better-sqlite3,
+JWT + bcrypt email/password login) that serves every module the UI uses. The previous NestJS code is preserved
+unchanged in `backend_nestjs_legacy/` (minus `node_modules`).
+
+**Why.** Runs with `npm install && npm start` - no Docker, Postgres or Supabase project needed - so the UI
+could be made fully functional end to end.
+
+**Consequences / trade-offs.**
+- This deviates from the rules in `.github/copilot-instructions.md` (NestJS, Prisma 5.22, Supabase Auth,
+  upper-case role enum, org-level multi-tenancy). Those rules are *not* implemented in the new backend.
+- Domain objects are stored as JSON documents keyed by the UI's numeric ids (suppliers, purchase orders, ...);
+  users and audit logs are relational tables. There is no `organizationId` tenancy yet.
+- Authorization is enforced server-side per route using the same role/permission matrix as the UI
+  (`backend/src/permissions.js`). Vendors only see their own supplier's POs, quotations and invoices.
+- Workflow rules live on the server: PO approve/reject, reorder approve/reject/convert, quotation accept/reject,
+  invoice payment, inventory status calculation, budget variance.
+- To return to the NestJS/Prisma/Supabase architecture, port the routes in `backend/src/routes.js` into Nest modules
+  and the document collections into the Prisma schema; the REST contract the frontend uses can stay the same.
+
+## ADR-029: Forward asynchronous Express authentication errors
+
+**Date:** 2026-10-16
+**Status:** Accepted
+**Context:** Express 4 does not automatically forward rejected promises from async middleware. An invalid or expired bearer token thrown from `requireAuth` therefore escaped the HTTP error handler and could terminate the backend process.
+
+**Decision:** Catch errors in the async authentication middleware and pass them to Express with `next(error)`, preserving the existing 401 response behavior. Cover invalid-token handling and subsequent server health with a focused regression test.
+
+**Consequences:**
+- Positive: Invalid or expired tokens return the expected 401 without crashing the server.
+- Positive: Database errors in authentication also reach the centralized error handler.
+- Negative: Async Express 4 middleware must explicitly forward rejected errors.

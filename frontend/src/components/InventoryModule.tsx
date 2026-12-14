@@ -32,7 +32,7 @@ import {
   DialogTrigger,
 } from "./ui/dialog";
 import { Search, AlertTriangle, Package, TrendingDown, AlertCircle } from "lucide-react";
-import { mockInventoryItems, mockLowStockProducts, InventoryItem, LowStockProduct } from "../lib/mockData";
+import { InventoryItem, LowStockProduct } from "../lib/mockData";
 import { Progress } from "./ui/progress";
 
 interface InventoryModuleProps {
@@ -45,7 +45,7 @@ export function InventoryModule({ onCreateReorder }: InventoryModuleProps) {
   const [showAdjustDialog, setShowAdjustDialog] = useState(false);
   const [selectedItem, setSelectedItem] = useState<InventoryItem | null>(null);
   const [adjustmentData, setAdjustmentData] = useState({ newStock: "", reason: "" });
-  const { updateInventoryItem } = useData();
+  const { updateInventoryItem, inventoryItems, lowStockProducts } = useData();
 
   const getStatusBadgeVariant = (status: string): "success" | "warning" | "info" | "destructive" | "secondary" | "default" | "outline" | "teal" | "navy" | null | undefined => {
     switch (status) {
@@ -68,7 +68,7 @@ export function InventoryModule({ onCreateReorder }: InventoryModuleProps) {
     }
   };
 
-  const filteredItems = mockInventoryItems.filter((item) => {
+  const filteredItems = inventoryItems.filter((item) => {
     const matchesSearch = 
       item.itemName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.location.toLowerCase().includes(searchQuery.toLowerCase());
@@ -76,9 +76,9 @@ export function InventoryModule({ onCreateReorder }: InventoryModuleProps) {
     return matchesSearch && matchesStatus;
   });
 
-  const lowStockCount = mockInventoryItems.filter(i => i.status === 'low-stock').length;
-  const outOfStockCount = mockInventoryItems.filter(i => i.status === 'out-of-stock').length;
-  const totalValue = mockInventoryItems.reduce((sum, item) => sum + (item.currentStock * 50), 0); // Simplified value calc
+  const lowStockCount = inventoryItems.filter(i => i.status === 'low-stock').length;
+  const outOfStockCount = inventoryItems.filter(i => i.status === 'out-of-stock').length;
+  const totalValue = inventoryItems.reduce((sum, item) => sum + (item.currentStock * 50), 0); // Simplified value calc
 
   return (
     <div className="space-y-6">
@@ -94,7 +94,7 @@ export function InventoryModule({ onCreateReorder }: InventoryModuleProps) {
           <CardContent className="pt-6">
             <div className="space-y-1">
               <p className="text-muted-foreground">Total Items</p>
-              <div className="text-2xl">{mockInventoryItems.length}</div>
+              <div className="text-2xl">{inventoryItems.length}</div>
             </div>
           </CardContent>
         </Card>
@@ -131,7 +131,7 @@ export function InventoryModule({ onCreateReorder }: InventoryModuleProps) {
       </div>
 
       {/* Low Stock Alerts */}
-      {mockLowStockProducts.length > 0 && (
+      {lowStockProducts.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -141,7 +141,7 @@ export function InventoryModule({ onCreateReorder }: InventoryModuleProps) {
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              {mockLowStockProducts.map((product) => (
+              {lowStockProducts.map((product) => (
                 <div key={product.productId} className="flex items-center justify-between p-3 border rounded-lg">
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
@@ -347,7 +347,7 @@ export function InventoryModule({ onCreateReorder }: InventoryModuleProps) {
       </Card>
 
       <div className="text-muted-foreground">
-        Showing {filteredItems.length} of {mockInventoryItems.length} items
+        Showing {filteredItems.length} of {inventoryItems.length} items
       </div>
     </div>
   );

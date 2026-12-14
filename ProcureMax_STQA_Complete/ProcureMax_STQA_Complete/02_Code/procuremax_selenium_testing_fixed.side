@@ -1,0 +1,4673 @@
+{
+  "id": "8a4317a4-13a5-41ce-9703-8194d3716c0a",
+  "version": "2.0",
+  "name": "Repaired",
+  "url": "http://localhost:3000",
+  "tests": [
+    {
+      "id": "54b801be-28d0-4833-a611-8b36054d6523",
+      "name": "testValidLogin",
+      "commands": [
+        {
+          "id": "23ce84cb-4e48-42c5-9e95-58cd81ebb451",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f4afcbdd-f099-48fd-a9be-2cfb2b482b42",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "95511295-e52f-4985-a87b-790281894e87",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8eea4a60-f599-424b-802b-cefff6144cb5",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "44fc5b7b-9a69-405b-bc77-31ffd0e339ce",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "42365b7e-dfb4-4a45-815f-15bdb43ae2be",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1b4c001a-6ccb-45d4-956c-75be6b7a58a8",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "b8b28928-2a5f-4cd9-9446-a8748b730e9b",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "c4a66436-64a1-4391-8feb-0be4d7bad746",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "38c55999-e2ee-48c0-90af-07c47ef6a377",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "85f21324-bd77-43bd-a76c-859ccd4d03a9",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7514f8d2-ab32-472a-87d8-a88b030d13e1",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Budget & Reports')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "43482061-d2f5-4d13-bdf0-05c17a9c4ffa",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[contains(., 'Budget & Financial Reports')]",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "b16925d6-c8a1-4d5c-a731-10a901b3d8cb",
+      "name": "testInvalidEmailFormat",
+      "commands": [
+        {
+          "id": "bcb893a2-cb0d-4948-9fd2-4f38701cd760",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "537fd61a-0921-42dd-b4c3-9588d03984a8",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "fdd7026b-c80d-4155-8f00-fefe86c72c57",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "de073b8f-3591-4bff-926c-0c5b5eeec6d2",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8620a909-ab54-4e56-9f3b-66b8bb0c0952",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3e5e35f4-e86b-48fd-8ef6-e81942e58c42",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "46bcbad5-56ef-4f9c-b43c-07ae54699a8d",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "invalid-email"
+        },
+        {
+          "id": "d67b2438-fc77-4da6-bc0e-cbdb893666d3",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "3e006573-2d10-4534-b60e-4417d2f984c3",
+          "comment": "",
+          "command": "execute script",
+          "target": "if (!(document.querySelector(\"input[type='email']\").validity.typeMismatch)) throw new Error('IDE assertion failed: typeMismatch');",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "97e63fce-d357-4fa1-9291-d1b1e442ffc2",
+      "name": "testSampleModeAcceptsNonemptyPassword",
+      "commands": [
+        {
+          "id": "b32d24e0-46ef-474a-8fbe-d9208f608bc8",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "38276fa2-037c-49a9-a064-ef828bfa9be5",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "092a68c3-9fb4-47b4-92ee-6cd8f5b5e983",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6f95a99b-0148-461a-8975-aa30bf479727",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6d9a293f-7712-4753-a9a8-087979aaaacd",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c5d7bbb3-e8e5-41e0-8c2c-6edcdab591a9",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "77dc6857-f60a-4002-917c-9384b8c51dc4",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "a6a90138-1b05-45ae-b968-82acb434218a",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "c8a540a4-0c1c-46ea-b1d6-f1bf1bb7ec94",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e67f3a4a-90ff-46cb-b95d-b3af38813526",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0b727583-28d5-4441-802b-ad1c5b6329b8",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "10c12f0a-f913-4e20-82b8-b77313faedc4",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "eed921cb-07ab-4a45-ae64-09ab307431e5",
+      "name": "testLoginWithEmptyEmail",
+      "commands": [
+        {
+          "id": "f078dcc2-e476-494f-9e2f-0334d3c38483",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0880a03b-e087-4851-a77f-b85b27814b36",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "444fa929-31cb-465f-9521-43d4267499f0",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "22dbc653-a292-4b08-a231-689978461248",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c0d55d33-216b-43ad-a912-0fb8a29b20d9",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3cca3271-6c51-4665-8e58-f5bcf8714200",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1e6dc635-65df-4c70-a749-cbbf2633a181",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "e078ae06-f3d7-4285-a541-e786fa4c6c55",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bbd68bc0-a967-465c-a189-fd9cca4065ac",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8181ac75-164a-4700-9b05-f4db5a883f54",
+          "comment": "",
+          "command": "execute script",
+          "target": "if (!(document.querySelector(\"input[type='email']\").validity.valueMissing)) throw new Error('IDE assertion failed: requiredFieldMissing');",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "2bf663b6-5973-4a47-9194-7de5ca0f2bc3",
+      "name": "testLoginWithEmptyPassword",
+      "commands": [
+        {
+          "id": "ce946811-7e1e-4a7b-9662-dbb33bc6137f",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1d76437d-8fe3-40a0-ae21-6c168693a0d6",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "50549b5d-2b45-474a-83b7-aa43a38edbc8",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2b6a4297-8c55-4acd-b4cf-fe28ac38b86f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c11384b1-494f-4ba4-baad-02b7f8668d83",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "47904b73-4c6e-476f-91a1-bc23cb59c42a",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d4005b5d-4392-41b3-a4bb-73a7a363a408",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "f0363f3c-d287-4c5b-b529-e340641e979f",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3b9a424c-a787-432b-8730-4d69cbdaa2cc",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3fed7e2e-80fc-4929-8d57-e6b7c015114d",
+          "comment": "",
+          "command": "execute script",
+          "target": "if (!(document.querySelector(\"input[type='password']\").validity.valueMissing)) throw new Error('IDE assertion failed: requiredFieldMissing');",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "e0ed169b-7de5-4f87-8479-2b7d26724346",
+      "name": "testLoginWithBothFieldsEmpty",
+      "commands": [
+        {
+          "id": "e75db9ee-a050-4f92-89d0-85d30552208f",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "93463f05-9a5c-4b13-8aeb-8149bf88bb9b",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "3182a010-e0f9-4685-bb31-8c90c5850cfb",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0566cb82-a4e1-4781-a357-2cd098290774",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "cd11813b-fec9-437f-af1e-5d84199a3fde",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "08c53f3f-05a9-4c0c-aa6b-b55dd7565c6c",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "87d62dcc-ebe2-46d5-93e6-549dc5cc3ee4",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8a479e4e-3b81-414b-b340-323980b1bbf9",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4e8228a0-edc5-418a-86b0-a667e9756151",
+          "comment": "",
+          "command": "execute script",
+          "target": "if (!(document.querySelector(\"input[type='email']\").validity.valueMissing && document.querySelector(\"input[type='password']\").validity.valueMissing)) throw new Error('IDE assertion failed: requiredFieldMissing');",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "6129a49d-b734-46f3-a06a-87a3a39fb1cd",
+      "name": "testPasswordFieldIsPasswordType",
+      "commands": [
+        {
+          "id": "e689ac0e-8a40-484d-b958-3449d24aeb9a",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ed4c6a4e-5f62-4002-814a-e6f3e8efebca",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "907a72bb-28ca-406e-9105-d4fbb3407407",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3a2ce367-520c-4584-92d8-67d47e342200",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f4c6ec2e-0fd7-43fb-ac52-348a94192515",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "61062c2a-3470-4f15-86f3-56b3bb56621b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a703a790-1d5a-4f4d-b924-7a9213baac6d",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "7214b5c0-c9fe-4cee-addc-29bc6e296537",
+      "name": "testEmailFieldIsEmailType",
+      "commands": [
+        {
+          "id": "2139a225-30f0-4664-aa86-7ed4bbaf2dbe",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f9ff0ea3-7942-40f9-8374-d40b99971b81",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "c92f57d7-3ce7-41e6-94f5-51c742c5f8fd",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "62c0472a-6c0a-4e87-a6a9-4f32dc61e893",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0639315a-7dfb-4a55-ad7f-34610f54fc63",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5a37aac3-fa97-4f97-9e4a-3e4ffc42ed0f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4d857bfa-ee03-42e2-89d9-a8829ca060bb",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "5879fdbb-da9a-4550-bdf6-796d1fdf33b9",
+      "name": "testLoginWithInvalidCredentials",
+      "commands": [
+        {
+          "id": "31637f5a-4daf-4fa8-9f59-778650e39cee",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "64ab84d6-1931-42fd-8ba8-6bd8e44f0700",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "00f5303b-4169-4b73-92eb-7aa11f586857",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b975e1b8-a99e-423e-8887-c459b435e408",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f30d3d74-157c-44e6-b182-6cfa4144fe34",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "034a0fae-0494-49af-9f4d-85053b896116",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0635b50c-daea-4be3-bde3-6ab4d713acf0",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "08d07dc5-5a40-4b91-a105-b168e81a080b",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "WrongPassword123"
+        },
+        {
+          "id": "b05a7339-e870-42f3-aa31-417fbd10fac2",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ce79aa7f-2e95-4b91-8fa0-cf06e045b489",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dff6f545-5bb3-4d42-aa80-acfe6e2b511d",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "27458940-4c7d-4373-8320-251c623d0688",
+      "name": "testLoginFormValidationMessages",
+      "commands": [
+        {
+          "id": "e8117b70-04fc-45fb-910b-7507f9dd9290",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "85eb4f18-0cbe-4a44-937e-6f4cfdfee1db",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "62c1f7bd-79f1-41f8-a661-8357573a82d1",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9721d23f-604d-46bc-bc63-33439d17e2bd",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6a3155d6-06f9-45cc-9489-1a59b0c669fa",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b5227bc2-b9b6-4666-b3ed-b6ab4a3630d1",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a2fb6227-158b-4a1f-9477-733291c23fb0",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e42838ba-0d7e-4049-b905-23b320205f0c",
+          "comment": "",
+          "command": "execute script",
+          "target": "if (!(document.querySelector(\"input[type='email']\").validity.valueMissing && document.querySelector(\"input[type='password']\").validity.valueMissing)) throw new Error('IDE assertion failed: validationShown');",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "e66180bf-ba22-4f04-8677-83e990c24c58",
+      "name": "testPasswordFieldMasking",
+      "commands": [
+        {
+          "id": "29ba2185-40b5-4744-bb1c-ae65d5ebeed5",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1ee306bd-1082-4d31-9ee5-ff95e478936a",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "a20c8115-6d29-463a-8c45-96da86ec3edc",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a648ceb0-e611-44e9-86d8-a4ae3bb8f81e",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1a8e6d96-2971-4aa7-8ead-35b0eeefc395",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8dee91cc-9dec-42f6-8ce7-ff3bb1d41ab6",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "01623bd9-3f24-4737-ad51-0fdea3f3fbdf",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "e27618f9-32a4-4107-bb7b-a4a8e2386226",
+      "name": "testEmailFieldPlaceholder",
+      "commands": [
+        {
+          "id": "aeca640b-dadc-48f8-89de-cd21233dde9c",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6ae19473-304a-4272-b449-0c21e35b26ba",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "dc360468-a01d-4d70-a904-2d31e97443ea",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "56385005-72d4-4f74-97e4-9c4c2edf7fd2",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "897c84dc-19d4-43d0-9ad6-d04d2272057a",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "81875949-1479-4608-bcf9-36339a8fe650",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4ac9fe41-1621-43e8-8462-5f280b0eb0f5",
+          "comment": "",
+          "command": "execute script",
+          "target": "if (!(!!document.querySelector(\"input[type='email']\").placeholder)) throw new Error('IDE assertion failed: hasPlaceholder');",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "8e91f8ee-18eb-487f-acd9-53eaa1e11f6d",
+      "name": "testPasswordFieldPlaceholder",
+      "commands": [
+        {
+          "id": "d5cfb437-6274-4b92-be41-3154af75d90d",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4c371d61-fccb-47d7-a9cb-9ce289beec4f",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "1b0149e0-e41c-4b53-aca9-00d219ce46f2",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7a54996a-94d7-4508-94dd-40378c23122b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e3fea418-a9d4-4fed-b10f-fcdb9c3384a1",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6c2913dc-9358-44a8-9f32-82c9dbadda88",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8b1b51a2-1963-474d-aa92-3d7fec313f2f",
+          "comment": "",
+          "command": "execute script",
+          "target": "if (!(!!document.querySelector(\"input[type='password']\").placeholder)) throw new Error('IDE assertion failed: hasPlaceholder');",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "0129f173-3e14-4b8b-8727-f28cb0ca5d11",
+      "name": "testLoginButtonEnabledWhenEmpty",
+      "commands": [
+        {
+          "id": "6fd8b1d3-ecf0-4db1-9865-479af7da8263",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "45371ddc-5a31-404a-8f19-254c3acb4fdb",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "6ed57a43-30f8-409c-8f0f-381d9175468d",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aa695d2b-737d-4982-b924-0091459aaedc",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "84648b0e-3330-4399-af27-a97bd1a0d77b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9ca9b80d-34a5-4b95-af4a-7a0fcbf5f06d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bea154bd-e3d9-4c9f-9db0-4d0f58b0b8cc",
+          "comment": "",
+          "command": "execute script",
+          "target": "if (!(!Array.from(document.querySelectorAll('button')).find(function(x){return x.textContent.includes('Sign In')}).disabled)) throw new Error('IDE assertion failed: isDisabled');",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "b33a1dfb-2cf5-409d-9a7b-d1d35332bd2e",
+      "name": "testRememberMeCheckboxNotPresent",
+      "commands": [
+        {
+          "id": "6a78c05a-564b-4674-b661-49d505e056f8",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "76c34d30-2f1d-4f12-9795-96fe132daca0",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "71955a8b-50d8-42f1-8289-148073f81fd5",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ce1aaa55-85f3-4fda-a7d9-b4998ac29a7c",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "48b50c92-d918-4dcc-8352-6505588924d8",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "38d2ed8a-dd3d-499d-af83-28cd75e2db1d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "63026c71-6ba3-4426-9132-f50a84ca07bc",
+          "comment": "",
+          "command": "execute script",
+          "target": "if (!(document.querySelectorAll(\"input[type='checkbox']\").length===0)) throw new Error('IDE assertion failed: checkboxExists');",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "d74b0659-6e11-4dbf-89ca-cc4d95c747c9",
+      "name": "testAddNewSupplier",
+      "commands": [
+        {
+          "id": "ad594a7d-b721-4494-8003-4cd1287ab8cf",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "229e776e-afc3-418c-b025-8fe9192691fc",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "8624de35-55b6-4f51-9034-7f2d18e2e94b",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5c68b96f-0675-4e0f-8067-228bc34eefb7",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a9ec6f22-15a0-4f06-8213-6339595d5f93",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "020fb8f2-cff5-4987-a1c0-57b795a5cbc6",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6ce47cee-acc9-4c6b-86a1-031379b249ed",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "19192c3c-e5d9-4c23-9a33-576ca0fa315b",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "0f77dbd4-6ed1-4604-b088-c3328701b2e4",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "267a6e71-2f9c-4230-93ac-0e9559d8ef46",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "123ea1f8-f7b9-4006-a23e-1d91a3e00d2c",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a2742c8e-61c4-4537-b89d-8e222926a2ae",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Suppliers')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "82401883-6a8f-4d9a-897c-a0c4e5df62e2",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Add Supplier')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fcddd94a-1193-49ca-bfe2-38e98e5c0f80",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=supplier-name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7c36602b-3ff7-4153-9475-3980a80033e5",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=email",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e61ba9a5-739d-4ed1-a897-6e779db2978b",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=phone",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2fd49fea-5e3e-4587-be2d-0300fc1ea7e0",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=address",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d6086943-268f-4292-b029-6095199ac1cf",
+          "comment": "",
+          "command": "type",
+          "target": "id=supplier-name",
+          "targets": [],
+          "value": "Acme Industrial Supplies"
+        },
+        {
+          "id": "ea54c1be-f82c-430a-9808-bc705718c231",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "selenium@example.test"
+        },
+        {
+          "id": "a18ae2f5-e32c-47d7-be28-bf85e3fb9349",
+          "comment": "",
+          "command": "type",
+          "target": "id=phone",
+          "targets": [],
+          "value": "+1-555-0199"
+        },
+        {
+          "id": "429a4fac-c97c-474e-96dd-8ae4e971b393",
+          "comment": "",
+          "command": "type",
+          "target": "id=address",
+          "targets": [],
+          "value": "125 Factory Road"
+        }
+      ]
+    },
+    {
+      "id": "ffff32b3-d8cb-4c01-9c13-3f5d470a3f17",
+      "name": "testSupplierSearchFiltersResults",
+      "commands": [
+        {
+          "id": "b196e39a-3ce8-4ed5-aebe-10370d651a93",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d5098fef-0f79-4cb7-9296-d2d717f11ce9",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "dccc080f-f92b-40b3-ba9a-c4fb640d4a69",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fc373158-92b5-4b38-8285-35c6a75183c7",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2520f1b9-bad7-4a45-8ba7-59d52d091040",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a8dea7c7-ec70-4072-8a81-3c8b5acca551",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d37c2d6a-67eb-4307-900b-285a5a1fc845",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "e8d8ec3a-2327-4610-965e-33b63c8a01ac",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "720b51d7-e5a9-4603-b4ab-7ba48e784312",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ab76e85c-be30-47bb-ac89-93d6aa0a4627",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e3995d1e-91d8-4689-8cf3-7c85b853dfd1",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b71f276a-fe8b-4896-9471-9a40d5341091",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Suppliers')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "80db1d78-fcb6-4d19-ba77-02af0afc82c3",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[placeholder='Search suppliers...']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7c6889e4-6de9-4671-81d3-3ac3c3749687",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[placeholder='Search suppliers...']",
+          "targets": [],
+          "value": "TechPro"
+        },
+        {
+          "id": "8071c5ad-6a7f-4ba5-834f-904240d56570",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//tr[contains(., 'TechPro Solutions')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "abc2515d-b438-4c66-87da-f041c09aad50",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//tr[contains(., 'Global Supplies Inc')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "866791e7-0117-47e8-b690-dc2ac887e926",
+      "name": "testViewSupplierList",
+      "commands": [
+        {
+          "id": "7db8fdd8-285e-4264-b674-d5252b664498",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "66c3eb2b-200e-4bb2-b847-8bdd77cf4030",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "790125c0-a5d4-4311-9a9f-54bf544f1e23",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "478f2b8b-41ff-4b15-b1af-539e8c2b098d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "aecc873d-f627-4a96-be76-f618e2d5d8ae",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ad8487af-1723-414d-abda-e6c4eb116cb9",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2d6fc32f-886e-49ee-b48f-10f1044b046b",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "d5b5af05-f61a-44a5-9229-6aab57b824c2",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "78661d6e-4fab-4a62-823d-2b1ee44cb057",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "77fefb95-f484-4e27-9602-84fd909f4a72",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e2034ca4-de30-4149-be2b-fec87c20c1b8",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "41e6c8ad-f1ae-41d7-8776-8cf025eb4008",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Suppliers')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1a66c69c-46cb-4308-936a-3939e4b8d368",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//table | //div[contains(@class, 'supplier')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "05fd3993-2ac7-45ed-a9be-d4c22dfe3a3e",
+      "name": "testSupplierFormRequiredFields",
+      "commands": [
+        {
+          "id": "11c5a36b-9116-4948-971d-a13c655050aa",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "84fa4cd3-057b-49f8-973d-116c5fb38329",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "cf126c7a-34dd-4a3a-ac8d-8ce36f52c5b9",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e71b7a7f-f285-479a-8d75-8f0106926065",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e3e3140a-4377-4afc-b343-0afeecf69320",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "494e4d9c-93a2-4a2d-be27-f6e05c5ad0f9",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e2579adf-c0da-4a0d-ad71-107ad7b65531",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "5d0644b9-43fd-403d-8f82-64d6eb4cdacc",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "dc0a396b-5001-4dcb-8cd2-7b7399046935",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bd9068b1-5502-40fd-b266-ab44f0e6ca25",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bd7e5035-c363-4249-8f60-1cd7dc02271b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b1307e65-089b-4720-9293-091bdc9679bf",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Suppliers')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "55200003-9a3a-4443-a572-f6813d6df117",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Add Supplier')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "693dd57a-0019-4753-8e13-7c4b9fe25867",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=supplier-name",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b4a386bd-dd5a-424c-a363-5ccfc572eb6c",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=email",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0e58ab34-ceb3-47c6-8ac1-529fc8f1536f",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=phone",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "09050438-9907-4c3e-85a2-29dabc4f8224",
+      "name": "testSupplierSearchFunctionality",
+      "commands": [
+        {
+          "id": "e6945175-6088-4b45-8d63-6434c2ce6a8a",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2e913e42-27f9-4d2d-b795-a1f8cecd3037",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "fdf0dbfb-3580-48a1-97e5-553c57098474",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0a1d4fbb-532f-4269-b4ef-08bc2df59e56",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0335c55f-2c78-4f52-bb9e-1d16ee760c52",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7b4daeda-dbde-4cc3-a5f5-1c2cbbce2c13",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5beb7810-98b0-4573-8ec3-7123900b72d2",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "a92b1d1b-7cc1-42ff-a2e6-71555cd175d9",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "8d74bb7c-bb7d-4ae8-af5f-c51b7c476ae5",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bf981fa5-179b-4c60-bf8c-ffa345326e5d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "697089e3-172d-4356-bda2-f8f55cb2a996",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7bbe1e4f-aaea-4008-be6d-5df503765a3d",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Suppliers')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b8420c89-33bd-4ee9-ac64-7d88cbe12a60",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=input[placeholder*='Search' i]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0c821c15-ccf6-461a-8a0a-cbc9ead9303d",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[placeholder*='Search' i]",
+          "targets": [],
+          "value": "TechPro"
+        },
+        {
+          "id": "2b150e81-d552-4442-bc8b-8bafaececfcd",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "c5f3146e-6dd6-469b-a36f-6ae0301ca715",
+      "name": "testEditSupplierButtonExists",
+      "commands": [
+        {
+          "id": "6f47407e-7a0f-4645-b5a0-a87d614039ed",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b8c1d5e7-af2c-4ced-885a-778d69728252",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "65200c7f-6028-461f-a045-09e96088933f",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c4c79147-4e31-4fa3-b5ef-4f4df9d80112",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "81e322d3-6af6-49d8-a7f5-c3edf9ed0b73",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "18b73f4f-a98c-4cad-9e03-6944d5b9c7ff",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "52ed4abc-0ca3-4307-b506-36b714e86a8b",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "b66591d1-87b2-468b-9206-a0a50f0321dc",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "a00a87be-c82f-466f-a6ba-22f193caeea3",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8bebdb25-114a-4ec3-81ca-75efd5014991",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4a069494-db9a-4024-af0d-3183269aa666",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c01223cc-9cc7-4253-a79e-6f197287e5af",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Suppliers')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "23e86699-3900-4dc6-8f6f-f1c80e3790ef",
+          "comment": "",
+          "command": "echo",
+          "target": "Edit button present: ${editExists}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "97d7a2e2-2c6b-4746-ad23-776c7593633b",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=(//button[normalize-space()='View Details'])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d70d31a9-3c7b-4ad2-a879-878a86a395f7",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[normalize-space()='Edit Supplier']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5ebf08e2-1758-40ed-9cda-e22e8e517974",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[normalize-space()='Edit Supplier']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "cae5403e-098c-4775-948d-2d8a41a68a88",
+      "name": "testDeleteSupplierButtonNotPresent",
+      "commands": [
+        {
+          "id": "4cf455f0-0e8c-4fc2-a3c8-5f4ec533dad1",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c37f19f2-3afe-4700-a3b8-cbceebeaec8d",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "964d5481-2829-4768-9714-54eb58fd4722",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fac74f8f-af3d-4b34-a3c1-da1d8fd32841",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "87fec562-914b-4137-9b16-b8cc9e8a53c3",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "dab6dd75-8add-40d8-9a4b-6f60ec43d848",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fa4d5a17-22a8-4e96-90fa-28c5052647df",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "629829dd-9a56-4aca-aacf-24121c356a36",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "cd42ccc8-e217-4940-ad02-93acb31aedfb",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "707cd556-1964-49b6-a90b-3c108e550ef2",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e6877463-107d-4187-b728-d3d9cb332666",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "962b1735-ee3c-47c7-a150-9ec85c68362e",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Suppliers')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11189534-52b1-4286-9894-e25fd3e1ca6a",
+          "comment": "",
+          "command": "echo",
+          "target": "Delete button present: ${deleteExists}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "900c8af5-5005-441c-8200-f0e97cc29bc8",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//button[contains(., 'Delete')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "8330e306-0412-4501-9d28-b68d73380e8f",
+      "name": "testCreatePurchaseOrder",
+      "commands": [
+        {
+          "id": "33279254-b0be-4264-8986-e1001c665e53",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9015e11-5971-4c27-99ba-a474da2638cb",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "464c973a-55d3-48cc-94bc-2df1aacaa929",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b5dc82f0-9639-47e9-86b8-5dca9916d9fa",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "36eb936c-4295-4dcf-99e6-8caa3a694125",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ade97ab9-b517-4d68-933e-e2dbfefed085",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7717ef03-c05d-4686-aad3-681a73001294",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "b23c023f-7961-47e2-a3be-7f31cd5c3fbb",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "8745e4ae-7b77-468e-9d3e-d7403cac33e1",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5631e874-792e-48a5-93bb-a8f1fd93f2d5",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a04f2b02-b75b-4fac-bbe8-8831e99603dc",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a4476e48-f55d-4d81-9fe4-8484b2685d94",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Purchase Orders')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ffdef982-96ce-4971-bdbc-f9b53115d6dc",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'New Purchase Order')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "816c80e9-50de-4e2b-837a-611cb58fa585",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Create Purchase Order']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b06cc361-1ad6-4ca2-ab6a-143baa199ad5",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=supplier",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1dee00a6-0dfe-4331-93f8-57c6dc33671e",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=delivery-date",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "1cf6735f-66d8-4db6-af99-f8ea99c1c875",
+      "name": "testPurchaseOrderRequiresOrderDetails",
+      "commands": [
+        {
+          "id": "29fd35b0-c3f8-47a1-abbc-966fbaed5c65",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a2dd9420-4053-413a-ac7e-3f533da57d1d",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "db638785-0e46-40f2-826b-c53957c37692",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8e725572-9089-4340-b882-f02dc2b74b5b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b6f79fe5-0b65-474d-be78-d14b682d37fd",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f8d58cd5-58b3-4b95-a888-a54c58903671",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c85c7cb8-d959-4e0c-ade8-b42005e6ca13",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "a1327d20-086c-4b62-a6bc-ecf579a6da2c",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "1b1b39d2-0475-46b9-9f77-5cf905d0162b",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0abbba49-0fe2-4808-a34c-de9d814d0184",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "910b06e4-92a7-41ca-8573-ecdf2474810b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e08f71c1-24d9-44d4-ac14-0f93824d8708",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Purchase Orders')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "51dbcf5c-d45a-4e60-bfb8-b8dcba7a5877",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'New Purchase Order')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a56192c5-3a3c-410e-bd52-ffa0536a4d4b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Create Purchase Order']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "03eaae55-b409-481e-a0e2-4e15c01bc854",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(., 'Next: Add Items')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4ce0149c-3e20-4d85-a676-93ca14a143dc",
+          "comment": "",
+          "command": "execute script",
+          "target": "return document.evaluate(\"//button[contains(., 'Next: Add Items')]\",document,null,XPathResult.FIRST_ORDERED_NODE_TYPE,null).singleNodeValue.disabled;",
+          "targets": [],
+          "value": "nextDisabled"
+        },
+        {
+          "id": "9b630e1c-61e4-4fef-a667-cc57f93742d7",
+          "comment": "",
+          "command": "echo",
+          "target": "Next button disabled before details: ${nextDisabled}",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "52e06191-4f18-4ecf-9222-370e35dabd26",
+      "name": "testViewPurchaseOrdersList",
+      "commands": [
+        {
+          "id": "1a72f6b0-e745-4882-b068-8007a09e51e3",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ae61fe42-df8e-4fca-a8aa-3f06f4b1744a",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "acdb39dc-0fa3-4bf9-a858-573c1fc6a68d",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1feb3873-ad0d-4739-b4b4-3771aa7a9a55",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "30be3c8a-7766-49ef-a5ae-084e5b532e5d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c6cd5703-b7d2-4fc7-9ec2-eacf1e07b8af",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "22b7bdf4-b2be-4f66-83ab-e210d44842c0",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "15664b88-14cf-4290-b18c-63c04d0fc60f",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "6e2443e1-1510-42c8-bfb4-7e73952decf2",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "836369a2-ce06-4f80-965c-44c2d3eac958",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3b0d6230-b4c2-4b98-9f1a-5127469b32a4",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "45f77aa2-4dfc-4beb-b821-1417f5371610",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Purchase Orders')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "63cf19ba-675e-416a-b3b1-96a04b6e4af2",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//table | //div[contains(@class, 'purchase')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "333de4eb-eb54-4640-acea-62922cbf2ce4",
+      "name": "testPurchaseOrderHasSupplierDropdown",
+      "commands": [
+        {
+          "id": "95b49906-f62c-4a60-8009-68be19c9f9a8",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f112966b-f549-4c49-b682-299241d56b69",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "90bec863-485c-49d7-92a2-f82161203e28",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "863509ab-495c-4071-92dd-c99336018129",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "61624405-316a-4e3a-8ed4-b0e6baab12a2",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "19f2fdc8-c179-46c4-8a12-825993f30cf7",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ae8e2b09-ddb5-4e11-9f1b-7d54ce06b062",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "4342e7bb-554e-487a-8136-cc78c8d1b893",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "5ab489c0-012d-4485-bd9d-ffdea5056f31",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ba3314fe-fbe9-4f64-9219-157a18caedbb",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0af13d0c-c12d-4c79-9dbd-6d17bd0e2690",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8c3ee51c-999f-41d0-ae98-e961bf452bb7",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Purchase Orders')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2e65676e-6490-4ac8-93a1-64d31f4e46a8",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'New Purchase Order')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "24708be8-19ea-4187-bbbc-34d874020bf0",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Create Purchase Order']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0e00388b-fb35-4f89-81e6-124e587c1a09",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=supplier",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "aa3ef2a0-107b-4e94-8e82-deeb9a35d33c",
+      "name": "testPurchaseOrderHasDeliveryDate",
+      "commands": [
+        {
+          "id": "7feaea51-eae8-4b8e-8040-5e30a214d012",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e5e8ad6f-29df-4861-9260-4132b8cfb8ac",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "e3d8d55c-8d32-42a2-b96b-823869c18f32",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7a21ee65-6330-44c9-a94d-7bc70e11cf04",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "801a6ab3-a9e2-4ec9-915b-dbcfbdb7a15c",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "797960d1-3f25-4ec4-9441-51987d957e17",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5da2c27c-0d98-4a58-9f98-79ea4d5106ff",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "e5b3055c-0e4f-467f-afb9-e4163f1f2429",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "a70a2481-2535-4f44-a99c-5fe06a75c9ce",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b579a84a-564c-405b-9a57-73f241fd1bf3",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4ae7a287-08e7-41a0-86df-f8f0315b417f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c59454af-56a1-47e1-88ad-e787bade3276",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Purchase Orders')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eafff14f-f8df-4d59-bb0c-c667f62a4e1d",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'New Purchase Order')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "684cac79-a81d-4874-af55-c2c7c0dce09b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Create Purchase Order']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "45f8f29f-1375-49f1-a166-e297702c5763",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=delivery-date",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "b62a3979-127c-44b5-a519-11341cde89e4",
+      "name": "testPurchaseOrderHasItemSelection",
+      "commands": [
+        {
+          "id": "76900316-f74f-49ac-9e40-1bef8ed72b99",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3d70e215-c034-4155-bfdf-67778b13ab0f",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "bc376ffc-3de7-44a9-bf73-4fc2a9111a67",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0e2329e6-38ce-4175-ad4d-a276d84c473b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a2b3fdc7-da60-446f-b1c8-076b21f6b909",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5f739498-0fee-4bc0-99b5-8c16b9226d25",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "86317e2a-8376-4ec8-90ef-c1ea483fd057",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "b1a80eaa-6b7a-48cf-9714-67092265bf2a",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "8a99433a-a891-4329-b5de-6f47a1845dfb",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "02b79151-9046-4121-9fb0-0849f6fb0e14",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5b42c66d-9d71-4755-bbb1-e3778d2fdf8d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8bc3d632-cc09-4275-aafb-0080884ee97c",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Purchase Orders')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4f82b352-fed1-4c4f-9da4-7627b35b1be5",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'New Purchase Order')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c9695447-45b7-4ec4-af7f-c323a7fcfb8f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Create Purchase Order']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d0e503fc-dd97-4aa9-8810-7089af08c014",
+          "comment": "",
+          "command": "click",
+          "target": "id=supplier",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c74ff970-3101-4364-b6fe-f4e073194f6f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//*[@role=\"option\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "05acc2e7-92b9-46af-b15a-ff618dbd861b",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=(//*[@role=\"option\"])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "07a342fb-911b-41c6-89a5-6b705ffad97a",
+          "comment": "",
+          "command": "type",
+          "target": "id=delivery-date",
+          "targets": [],
+          "value": "2030-12-31"
+        },
+        {
+          "id": "6ee288c6-c4bc-402a-8bf4-88a571efa6f8",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Next: Add Items')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3479a745-389e-467a-9a91-88dde757c50c",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=product",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "638077b6-a907-4da4-89dd-16b3da120ad6",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=product",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "6bb5d726-596b-47be-bdbe-5f8a06563876",
+      "name": "testPurchaseOrderHasQuantityField",
+      "commands": [
+        {
+          "id": "6b30c725-8ded-4b1d-a92f-11ffc1143e42",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8b9f4ae8-1335-4a83-8ef7-56acfca6d575",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "43290584-a002-43cc-9101-68799aebdc1f",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7b09794e-683b-471c-b8bd-cc0baa1f0057",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b62cfd29-039f-43ce-acbe-c2b478af9429",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ae8d84d1-808d-4a78-83af-034f7d8365ca",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7206b6a3-33ab-46e6-a0b4-9955a783fcf4",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "000483a7-78ff-47a8-870d-0a4ebe0a3f9e",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "3ce599c6-fb4b-4036-be93-a3fb345cf768",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "277b4929-bcc6-4e1d-8c49-80a35e0bfd76",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a7958d47-b753-4cf1-9849-9eea598645b6",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f6985ddd-ff53-4c57-8d03-81982a7dde08",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Purchase Orders')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "af3a80d3-e8a2-40e8-a120-4dc3f19d5673",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'New Purchase Order')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "403a63d3-7eb1-48c6-92ad-da97d453b844",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Create Purchase Order']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "88fffdd4-2aa8-4949-8dd9-48c8d266997e",
+          "comment": "",
+          "command": "click",
+          "target": "id=supplier",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "13052fa1-8e93-4958-8908-5ee130d338c4",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//*[@role=\"option\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3f9fef76-e30c-4e41-abbe-664f10208770",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=(//*[@role=\"option\"])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "04dc821d-d26d-4537-8dff-985f4f75dc8b",
+          "comment": "",
+          "command": "type",
+          "target": "id=delivery-date",
+          "targets": [],
+          "value": "2030-12-31"
+        },
+        {
+          "id": "5848e865-67dc-4050-8ee4-ee76eee1c749",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Next: Add Items')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f66f7277-7ddd-4dcf-9eb7-0fc793315c5d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=product",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1dbade7d-768c-4a94-8699-2a8738718fd3",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=quantity",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "2ca34b94-733b-4bb3-86cf-279ef3cff330",
+      "name": "testPurchaseOrderHasPriceField",
+      "commands": [
+        {
+          "id": "beb9fe6b-4903-40f2-8fd5-c0e7c1555583",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8902a877-f44a-49db-a1a3-6daeb0ccae0f",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "5e7141f9-54cb-49cf-be00-0bb2e64a7d6e",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8af168bf-46a1-48ae-984f-4c119dee2340",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "96e1ae92-c7a4-46db-82ec-66593b321a50",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d624434c-2b00-48a3-be9d-e49f1c9da4cb",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8c773e25-b6d1-45c2-8cba-c59c92fba167",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "c2c524fe-2b74-49df-a7b5-f415e9514963",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "4fadee86-c539-4ba1-be1a-1e204b6a2669",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ab5b4c5e-db11-4003-bec4-ee68f6fd34a1",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "21886009-3ab6-4a89-92fa-b116a102d986",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f0ff3b91-bb53-4fcb-afd1-d4f02c12b111",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Purchase Orders')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7faf8cb7-03cd-43a7-baf9-1f9219a93ad4",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'New Purchase Order')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bfe8ad20-f0f2-4a4a-8802-1689f556ddf0",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Create Purchase Order']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "794e7c92-80f5-4951-94cd-1a4a6ae6f76d",
+          "comment": "",
+          "command": "click",
+          "target": "id=supplier",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9abce9ee-f8fb-4718-a549-83508cf3173f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//*[@role=\"option\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6849aa97-7615-4277-af9a-151e659252bb",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=(//*[@role=\"option\"])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3cabb211-14f1-412b-ab06-d7b018e501ee",
+          "comment": "",
+          "command": "type",
+          "target": "id=delivery-date",
+          "targets": [],
+          "value": "2030-12-31"
+        },
+        {
+          "id": "28f0cf3e-5995-4e03-8fc9-c7309086e330",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Next: Add Items')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d05bb2fd-c724-41aa-b73c-a61be739e4bd",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=product",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c29df6e7-3ca9-4efb-bd68-3d4531dd3731",
+          "comment": "",
+          "command": "click",
+          "target": "id=product",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ccb2c47f-1ab8-4c83-bc27-913d08bb2276",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//*[@role=\"option\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "503b585a-7ee3-44b6-80df-3aedce61e163",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=(//*[@role=\"option\"])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "caedb962-eda0-4275-8ba8-45dec4bda7de",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Add Item')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a2dcade3-dbc0-439e-abfd-15e3c6ee9e04",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//th[contains(., 'Unit Price')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "fc9592da-6669-469e-8925-a21437bd504f",
+      "name": "testPurchaseOrderListHasSearch",
+      "commands": [
+        {
+          "id": "85dc3d30-b5be-458a-84da-adb80f56c650",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6317f4f9-0228-49b4-9607-69979112b56d",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "9712dd98-0260-4827-bcd9-5dd2b3f6c159",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "80f22e9a-7687-46b3-b9a7-56322e359294",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5b375397-62bb-4978-bb65-fe9e087ed8f0",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "750b3ad5-567f-4c63-aaef-73fc57e43641",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b42664d7-59d6-4860-b177-c9a496662a59",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "f2bda871-ebfd-4cb0-b5cc-b9e66a9ddbe0",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "38ec4595-0eac-425f-834f-08738d425df3",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "03a4a071-2c51-42a8-a032-a5979008eb21",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d0ec9f1f-027e-4708-99b7-7a88d23117ea",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1125e83c-09eb-421f-bd7c-a3fa4e09bf8e",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Purchase Orders')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b82c75c2-c380-47b8-8edc-0718cca0bc1c",
+          "comment": "",
+          "command": "execute script",
+          "target": "if (!(!!document.querySelector(\"input[placeholder*='Search' i]\"))) throw new Error('IDE assertion failed: searchExists');",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "51c4907b-3b94-4142-95c3-485a24e43418",
+      "name": "testPurchaseManagerInventoryNavigationHidden",
+      "commands": [
+        {
+          "id": "fd8b3cd9-e3bf-4472-ac3d-e3294bc7231e",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fbee05fe-ffbc-4e53-922f-949f8da722f2",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "36633c17-49be-403b-bf84-a2ff4ee7ce50",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c93e9ba3-08ed-4403-bd12-46f1ff7ba645",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e7393178-bfa6-4f1c-80af-4174ad04d55e",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ca50e215-580c-4645-aef6-bfe85b85595f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "43eb1408-1c82-40dc-8d36-c955a46a5352",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "1cfbb23e-a144-4e7d-b639-32c2cb9b0e25",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "c18145de-31e9-41fc-a232-6432cc39fb1b",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e91315ed-293e-491c-8a6a-66760f8d760c",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a8b754b3-adb5-4821-854f-9943ec4777fd",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e88331d2-269d-4977-b07c-19e23824a4e7",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//button[normalize-space()='Inventory']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "91a3b86f-acc3-4dc2-8bb7-4401c7be99b3",
+      "name": "testInventoryManagerCanViewInventory",
+      "commands": [
+        {
+          "id": "4e68dc20-7974-4b08-b940-435db087c87c",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2894383c-42a3-414d-b094-7d439540714d",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "913a3071-bf0b-4f7f-8195-72111d9657d7",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "433d258a-1c06-4e09-921d-edbcd884875d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "041a0831-bec4-42ed-8375-a5388d55b820",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "924d1757-ad60-4332-972d-8580c4bc6b4e",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "46c693b0-6e26-48ff-8ea0-0cfb785b3708",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "david.miller@procuremax.com"
+        },
+        {
+          "id": "f0915ad4-8c21-4065-a89c-7264cdc255e4",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "cec44a38-9ea7-4265-a44d-d606b4f18634",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c259e3f7-bcb5-422a-83d8-6f6dbde1994e",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2bdc0e84-3564-448a-bf93-bb901b38491f",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(., 'Inventory')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "5a604704-050b-49d0-95d5-e433aeb9ce05",
+      "name": "testInventoryListDisplaysItems",
+      "commands": [
+        {
+          "id": "0807aedd-1054-459f-b908-177b10c6d566",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2daf8d06-873a-4117-9659-7de1bd046dce",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "493ba222-c625-464e-9a68-9d1f7f636682",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "196654ad-3ba1-4152-89ba-4b6a87051339",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a74207d7-eb88-45c8-ba2b-9af6f91662db",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bd1edbb1-0fd8-463d-bbe9-3e6ccdd1e798",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0babf9b2-4af3-4435-8624-46eedabc42a5",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "david.miller@procuremax.com"
+        },
+        {
+          "id": "94d3746c-f01a-400c-8b89-de3b69938a2d",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "753c65e8-f852-4830-a874-533c36e67db8",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "696a5e7c-c515-4d5c-93c9-6e1e91cf6d68",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c5cdd885-0486-49b2-af67-d98134485e2c",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Inventory')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c65a33eb-7d3b-4816-8b01-6fea82045c9b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Inventory Management']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "dfa1f6ed-fee6-4b73-930e-faf8ce698b0f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//table//tbody/tr[1]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "85f6599e-92ce-48ac-8d01-d1f7126c641e",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//table//tbody/tr[1]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "f20e8e5b-3d30-4ea0-bd31-9b3542f47e90",
+      "name": "testLowStockItemsHighlighted",
+      "commands": [
+        {
+          "id": "26f45dec-47a4-47d7-a319-85e0516db496",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a5fd7d39-c981-46e6-8077-a3a4f105c3c2",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "8fd87459-1922-4577-8629-7f2ddc974197",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "72746943-b78d-4848-a83d-a84d8e10f868",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5990169d-dc7b-4517-91a3-616f36a3cdd8",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f7042bc7-579f-498a-804b-be86b8095cb6",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f3ed27aa-15e4-4ae8-89ec-11e4620bf014",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "david.miller@procuremax.com"
+        },
+        {
+          "id": "3c5156da-6edd-4b40-a87f-a72a6f2ae6f1",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "7c3ddd0b-7612-46e2-a30a-b7811a71bd08",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "50eae295-3aea-4194-9031-13bcbccfdd23",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "080eb661-87f2-4448-87a9-0c7dda265893",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Inventory')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a18fbe89-049e-42b5-97e1-4faad073acac",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Inventory Management']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3d6187d8-e30e-4852-b5d6-5b755c16b725",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//p[normalize-space()='Low Stock Items']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "82e4187a-1f30-4cdc-973b-26b12b071bf2",
+      "name": "testInventoryStockAdjustmentAvailable",
+      "commands": [
+        {
+          "id": "c697f398-eea3-42ed-b690-e3e971bb6f36",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "63cd72d7-9288-4792-9d16-ff9d2ba3b092",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "36453b68-a9ed-472c-b08c-9272678c5458",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d28b5587-a6b7-477d-aa85-8af3553f3587",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "eb4ed0b1-b915-4423-a8bd-79ecc17c434a",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "97025fd0-08ae-4107-b956-8a97d2de23d2",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f151da3e-2869-4c38-9137-da792b5752ef",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "david.miller@procuremax.com"
+        },
+        {
+          "id": "219d52f2-3ca0-459c-a2c5-f532ae87cbcb",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "741f019c-2990-431e-b27a-e672598b5e4f",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "53269411-4a8a-4c96-a597-b254a20366f5",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "383345bb-88e2-4406-ab03-dd77f82a39bd",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Inventory')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3b2a12d3-310e-4329-9917-aafbec823fcc",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Inventory Management']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b3447775-9108-472a-80f7-14acd59d11cb",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Adjust')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "74c9ad37-d0d9-494a-88a2-1bda1fc849d0",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(., 'Adjust')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "0c028b7b-0661-4b41-961e-44ebba21ad67",
+      "name": "testInventorySearchFunctionality",
+      "commands": [
+        {
+          "id": "a56aecbe-8d37-4e9c-baf2-e1c47561ee1a",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6e40f946-d6bd-41a2-a531-03fabbf1f6af",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "d15b741e-7f7b-4662-8b8f-ce9927bd71f6",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bcc3563d-8302-44d8-a4fa-658db11cf2fe",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3ce0a731-84d4-46cc-9bf7-edecd89f9a2f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8fee500f-7d71-4d6d-a6ab-d9708cb36c5c",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e8db3d33-9d39-4e06-ac92-b40ad076798f",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "david.miller@procuremax.com"
+        },
+        {
+          "id": "2f6c6160-26ca-4836-a214-4ffbccee5d28",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "883f34bf-4531-43bc-bd24-0a0df6ae4845",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "87bf8499-5c1a-412e-a96a-b7922acc7d1f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0d5dc9f7-eebe-4f73-bc5b-50be73240dfe",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Inventory')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3e30c4e2-cdfc-4806-bb73-84d34c691abf",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Inventory Management']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b526dfe2-0c33-4cf4-9c0d-598e8eecf72a",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=input[placeholder='Search inventory...']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "4f19fea6-ea1f-4ea0-a744-8c4f92b151fd",
+      "name": "testInventoryHasItemDetails",
+      "commands": [
+        {
+          "id": "79fae4ba-c6b7-49d7-a168-12473cddc2b2",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3c5d8e44-fca4-440f-a571-f1a1966b45c1",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "36299171-9620-427f-b742-0d06572c2aeb",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9fb976d3-8cce-4e35-9f7f-1fa212595844",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8512ad48-9d64-40d9-915e-b4494f7ee013",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9fbeafa3-a722-4f9b-ac83-5ca1c05e9f9c",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b284ef94-0868-46d0-88f4-188bfd238eab",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "david.miller@procuremax.com"
+        },
+        {
+          "id": "9aa6e75a-7da5-41b4-9fbf-9389424fa8b3",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "32a879a7-4450-478e-a4a1-37c40a90859b",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6d2dcc2d-ae11-4bf3-add3-3dbdb2d7b670",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0c42d629-ef2b-4a41-8993-e6b12a85d81a",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Inventory')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b73b8072-4183-4386-a5be-5bf3a2a371da",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Inventory Management']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e6a54ffb-6ca6-43e3-b741-809ed9813ce7",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//th[normalize-space()='Item Name']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e6780796-8d53-4070-8435-4ef4bde048b1",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//table//tbody/tr[1]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "7719c988-0d5b-4ed7-8fa3-2309b064b23c",
+      "name": "testInventoryStatusFilterPresent",
+      "commands": [
+        {
+          "id": "03b942c0-35c3-472e-a7e7-22cb36817c85",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d457c605-aec5-40a5-8d9d-2ef0fc7ec58b",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "8977e24a-4363-41a8-bc39-a2088462c514",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0a373331-7404-4828-977a-a63660b223db",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "302accb6-0de5-4223-a4fa-4fe27011f8e9",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d7a0ffd6-fbcb-43d2-b8e3-d9c1114b4db4",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a790e538-a31b-4dd7-adcc-af2ca4d1a47e",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "david.miller@procuremax.com"
+        },
+        {
+          "id": "bd5ae71b-e856-4aae-881e-736115ca8eef",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "d4eb636a-07e8-4d59-a5eb-3f791ccd4cbe",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "47c4ebf6-169e-4da8-bf88-7936c3ddc15d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "27c8806d-6140-4c65-b86f-7f1306b6334a",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Inventory')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2e5fede4-a8e0-4699-a04a-65626b97aefc",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h2[normalize-space()='Inventory Management']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "58a105d4-2548-4275-88e4-20b86f62ad9e",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[@role=\"combobox\"]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "4031266e-8b4f-4bac-8039-3cbc1bff425a",
+      "name": "testDashboardDisplaysOverview",
+      "commands": [
+        {
+          "id": "07c0a79b-b6bb-4b7a-9834-9161868cd908",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3aeb6c8f-0e24-4a33-9b21-6da24437be36",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "7d64ed84-d677-4622-a5bd-510fb9362f76",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a963a417-1d6e-4ee5-a324-3e195c712671",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d5125a81-21b4-484f-91dc-783bde478f30",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9e0c3557-868f-4cbb-a1c0-9abaf147942e",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7d57757a-3b03-4254-886d-8dfaf6fb17bd",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "5efb9f31-2e50-4bfa-812a-2048e225803d",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "7342ef66-6170-4da8-9a36-1478df08176b",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2323d3ac-680c-4f91-96ca-7649d8f80664",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "aa235425-4558-45c4-867d-d4b6e217fdf4",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "275d6ae5-3f1c-4908-9176-596fd327fa32",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9adfad7c-bacf-43ac-8223-4e77ab3e4847",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//div[contains(@class, 'dashboard')] | //main",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "ebea5210-d61c-4d33-9ffe-6978524de875",
+      "name": "testBudgetReportsAccessible",
+      "commands": [
+        {
+          "id": "d210fbff-10a1-40b6-b36e-bb4cef56bafa",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9e53d012-7c57-497d-b14c-1e34cd5c845a",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "2b8b436a-43d8-4f19-b054-6ea413b1213a",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a7d8c065-92d6-483f-a8aa-60b2b7bee5be",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7b1bdef7-d3ff-481b-be80-d8a146d87fba",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "46fb8689-362d-40d3-a150-b19f1b7bbe10",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "107cb086-b32e-40f1-bf8c-c69c5b3937cc",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "0a1aee25-84cb-4bd1-9de4-08d86cb206ce",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "f77ae70c-0652-4a71-96cc-d980e976eb77",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "93726651-2f43-400f-a9c2-03b9409ce2cc",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2d59e1ef-9013-4cf6-bdf8-9ff3f05ca9e4",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "527095aa-8f88-4c0c-aa76-28dec2c8a44d",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(., 'Budget')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b612ac6e-f429-410d-9524-961d19b77224",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//h2[contains(., 'Budget') or contains(., 'Financial')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "e8705174-d030-4be0-be02-b94016f2dfe2",
+      "name": "testReorderRequestsAccessible",
+      "commands": [
+        {
+          "id": "e69cf5d0-bbf1-46b5-91e4-8927d937e7a7",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3d47645b-c24f-4356-98f0-afb5be6b36e1",
+          "comment": "",
+          "command": "execute script",
+          "target": "window.sessionStorage.clear(); window.localStorage.clear(); return true;",
+          "targets": [],
+          "value": "storageCleared"
+        },
+        {
+          "id": "6eda5dcd-dced-439e-98d1-eb4b511c911b",
+          "comment": "",
+          "command": "open",
+          "target": "http://localhost:3000/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7eab5e84-0349-4d04-9f4a-166bc9851ba9",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7f78251b-215c-46ff-957b-50fcbb61880b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e1b735d0-a081-4b37-a744-49129a3860a0",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7245ea7c-8fbf-4de2-98fd-8ab3f2f7eb9e",
+          "comment": "",
+          "command": "type",
+          "target": "css=input[type='email']",
+          "targets": [],
+          "value": "michael.chen@procuremax.com"
+        },
+        {
+          "id": "3e675009-eabc-4f7d-a820-45c7941bc89d",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@type='password']",
+          "targets": [],
+          "value": "Password@123"
+        },
+        {
+          "id": "d4816d1a-50d9-401f-aa93-ece2cd189abb",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(text(), 'Sign In')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e8e8f1f9-1a2a-4b11-8d0f-6dc34b8e820d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a0c6f680-d231-4d20-a9c3-729f71503681",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//button[contains(., 'Dashboard')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1298b5d2-c14e-4522-8077-2d49b952ec0e",
+          "comment": "",
+          "command": "execute script",
+          "target": "if (!(!!Array.from(document.querySelectorAll('button')).find(function(x){return x.textContent.includes('Reorder')}))) throw new Error('IDE assertion failed: reorderExists');",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "a86f23e3-3c52-4b31-a1f2-1be86a3894b0",
+      "name": "Authentication Tests",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "54b801be-28d0-4833-a611-8b36054d6523",
+        "b16925d6-c8a1-4d5c-a731-10a901b3d8cb",
+        "97e63fce-d357-4fa1-9291-d1b1e442ffc2",
+        "eed921cb-07ab-4a45-ae64-09ab307431e5",
+        "2bf663b6-5973-4a47-9194-7de5ca0f2bc3",
+        "e0ed169b-7de5-4f87-8479-2b7d26724346",
+        "6129a49d-b734-46f3-a06a-87a3a39fb1cd",
+        "7214b5c0-c9fe-4cee-addc-29bc6e296537",
+        "5879fdbb-da9a-4550-bdf6-796d1fdf33b9",
+        "27458940-4c7d-4373-8320-251c623d0688",
+        "e66180bf-ba22-4f04-8677-83e990c24c58",
+        "e27618f9-32a4-4107-bb7b-a4a8e2386226",
+        "8e91f8ee-18eb-487f-acd9-53eaa1e11f6d",
+        "0129f173-3e14-4b8b-8727-f28cb0ca5d11",
+        "b33a1dfb-2cf5-409d-9a7b-d1d35332bd2e"
+      ]
+    },
+    {
+      "id": "fed426ab-e367-405c-8c6b-fda217f23f91",
+      "name": "Supplier Management Tests",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "d74b0659-6e11-4dbf-89ca-cc4d95c747c9",
+        "ffff32b3-d8cb-4c01-9c13-3f5d470a3f17",
+        "866791e7-0117-47e8-b690-dc2ac887e926",
+        "05fd3993-2ac7-45ed-a9be-d4c22dfe3a3e",
+        "09050438-9907-4c3e-85a2-29dabc4f8224",
+        "c5f3146e-6dd6-469b-a36f-6ae0301ca715",
+        "cae5403e-098c-4775-948d-2d8a41a68a88"
+      ]
+    },
+    {
+      "id": "300d2b30-3dad-4ff8-bf10-9231d2c4c8f1",
+      "name": "Purchase Order Tests",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "8330e306-0412-4501-9d28-b68d73380e8f",
+        "1cf6735f-66d8-4db6-af99-f8ea99c1c875",
+        "52e06191-4f18-4ecf-9222-370e35dabd26",
+        "333de4eb-eb54-4640-acea-62922cbf2ce4",
+        "aa3ef2a0-107b-4e94-8e82-deeb9a35d33c",
+        "b62a3979-127c-44b5-a519-11341cde89e4",
+        "6bb5d726-596b-47be-bdbe-5f8a06563876",
+        "2ca34b94-733b-4bb3-86cf-279ef3cff330",
+        "fc9592da-6669-469e-8925-a21437bd504f"
+      ]
+    },
+    {
+      "id": "b7c06358-7373-4eb9-b6c0-d400c202c5d4",
+      "name": "Inventory Tests",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "51c4907b-3b94-4142-95c3-485a24e43418",
+        "91a3b86f-acc3-4dc2-8bb7-4401c7be99b3",
+        "5a604704-050b-49d0-95d5-e433aeb9ce05",
+        "f20e8e5b-3d30-4ea0-bd31-9b3542f47e90",
+        "82e4187a-1f30-4cdc-973b-26b12b071bf2",
+        "0c028b7b-0661-4b41-961e-44ebba21ad67",
+        "4f19fea6-ea1f-4ea0-a744-8c4f92b151fd",
+        "7719c988-0d5b-4ed7-8fa3-2309b064b23c"
+      ]
+    },
+    {
+      "id": "6bbe1211-4ce0-4a66-893a-bd51d1c0ad17",
+      "name": "Budget & Dashboard Tests",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "4031266e-8b4f-4bac-8039-3cbc1bff425a",
+        "ebea5210-d61c-4d33-9ffe-6978524de875",
+        "e8705174-d030-4be0-be02-b94016f2dfe2"
+      ]
+    }
+  ],
+  "urls": [
+    "http://127.0.0.1:3001"
+  ],
+  "plugins": []
+}

@@ -7,6 +7,7 @@ import { Textarea } from "./ui/textarea";
 import { toast } from "sonner";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { suppliersApi } from "../lib/apiClient";
+import { useData } from "../lib/dataContext";
 
 interface AddSupplierFormProps {
   onBack: () => void;
@@ -21,6 +22,7 @@ export function AddSupplierForm({ onBack, onComplete }: AddSupplierFormProps) {
     address: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { refreshData } = useData();
 
   const handleSubmit = async () => {
     // Validation
@@ -43,6 +45,7 @@ export function AddSupplierForm({ onBack, onComplete }: AddSupplierFormProps) {
       const result = await suppliersApi.create(formData);
       
       toast.success(`Supplier "${result.supplierName}" created successfully!`);
+      await refreshData();
       onComplete();
     } catch (error) {
       console.error("Error creating supplier:", error);

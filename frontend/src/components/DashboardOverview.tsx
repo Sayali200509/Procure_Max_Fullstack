@@ -1,3 +1,4 @@
+import { useData } from "../lib/dataContext";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
@@ -15,15 +16,7 @@ import {
   Eye,
   Plus
 } from "lucide-react";
-import { 
-  mockPurchaseOrders, 
-  mockInvoices, 
-  mockLowStockProducts, 
-  mockBudgetSummary,
-  mockSuppliers,
-  PurchaseOrder,
-  LowStockProduct
-} from "../lib/mockData";
+import { PurchaseOrder, LowStockProduct } from "../lib/mockData";
 import { formatCurrency } from "../lib/utils";
 import { toast } from "sonner";
 import { 
@@ -46,14 +39,15 @@ interface DashboardOverviewProps {
 }
 
 export function DashboardOverview({ onCreateReorder, onReviewBudget }: DashboardOverviewProps) {
+  const { budgetSummaries, invoices, lowStockProducts, purchaseOrders } = useData();
   // Calculate KPIs
-  const totalSpend = mockBudgetSummary.reduce((sum, dept) => sum + dept.committedSpend, 0);
-  const pendingApprovals = mockPurchaseOrders.filter(po => po.status === 'pending').length;
-  const lowStockCount = mockLowStockProducts.length;
-  const openInvoices = mockInvoices.filter(inv => inv.status === 'pending' || inv.status === 'overdue').length;
+  const totalSpend = budgetSummaries.reduce((sum, dept) => sum + dept.committedSpend, 0);
+  const pendingApprovals = purchaseOrders.filter(po => po.status === 'pending').length;
+  const lowStockCount = lowStockProducts.length;
+  const openInvoices = invoices.filter(inv => inv.status === 'pending' || inv.status === 'overdue').length;
 
   // Top suppliers by spend
-  const supplierSpend = mockPurchaseOrders
+  const supplierSpend = purchaseOrders
     .filter(po => po.status === 'approved' || po.status === 'completed')
     .reduce((acc, po) => {
       const existing = acc.find(s => s.supplierId === po.supplierId);
@@ -74,14 +68,14 @@ export function DashboardOverview({ onCreateReorder, onReviewBudget }: Dashboard
 
   // PO Status distribution
   const poStatusData = [
-    { id: 'po-status-pending', name: 'Pending', value: mockPurchaseOrders.filter(po => po.status === 'pending').length, color: '#f59e0b' },
-    { id: 'po-status-approved', name: 'Approved', value: mockPurchaseOrders.filter(po => po.status === 'approved').length, color: '#10b981' },
-    { id: 'po-status-completed', name: 'Completed', value: mockPurchaseOrders.filter(po => po.status === 'completed').length, color: '#3b82f6' },
-    { id: 'po-status-rejected', name: 'Rejected', value: mockPurchaseOrders.filter(po => po.status === 'rejected').length, color: '#ef4444' },
+    { id: 'po-status-pending', name: 'Pending', value: purchaseOrders.filter(po => po.status === 'pending').length, color: '#f59e0b' },
+    { id: 'po-status-approved', name: 'Approved', value: purchaseOrders.filter(po => po.status === 'approved').length, color: '#10b981' },
+    { id: 'po-status-completed', name: 'Completed', value: purchaseOrders.filter(po => po.status === 'completed').length, color: '#3b82f6' },
+    { id: 'po-status-rejected', name: 'Rejected', value: purchaseOrders.filter(po => po.status === 'rejected').length, color: '#ef4444' },
   ];
 
   // Budget by department
-  const budgetData = mockBudgetSummary.map((dept, index) => ({
+  const budgetData = budgetSummaries.map((dept, index) => ({
     id: `budget-${dept.budgetId}-${index}`,
     name: dept.department,
     allocated: dept.allocatedBudget / 1000,
@@ -90,7 +84,7 @@ export function DashboardOverview({ onCreateReorder, onReviewBudget }: Dashboard
   }));
 
   // Upcoming deliveries
-  const upcomingDeliveries = mockPurchaseOrders
+  const upcomingDeliveries = purchaseOrders
     .filter(po => po.status === 'approved' || po.status === 'pending')
     .sort((a, b) => new Date(a.deliveryDate).getTime() - new Date(b.deliveryDate).getTime())
     .slice(0, 5)
@@ -174,7 +168,7 @@ export function DashboardOverview({ onCreateReorder, onReviewBudget }: Dashboard
       </div>
 
       {/* Budget Alerts */}
-      {mockBudgetSummary.filter(dept => {
+      {budgetSummaries.filter(dept => {
         const utilization = (dept.committedSpend / dept.allocatedBudget) * 100;
         return utilization >= 75;
       }).length > 0 && (
@@ -187,7 +181,7 @@ export function DashboardOverview({ onCreateReorder, onReviewBudget }: Dashboard
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              {mockBudgetSummary
+              {budgetSummaries
                 .filter(dept => {
                   const utilization = (dept.committedSpend / dept.allocatedBudget) * 100;
                   return utilization >= 75;
@@ -334,7 +328,7 @@ export function DashboardOverview({ onCreateReorder, onReviewBudget }: Dashboard
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            {mockLowStockProducts.map((product, index) => (
+            {lowStockProducts.map((product, index) => (
               <div key={`low-stock-${product.productId}-${index}`} className="flex items-center justify-between p-3 border rounded-lg">
                 <div className="flex-1">
                   <div>{product.productName}</div>

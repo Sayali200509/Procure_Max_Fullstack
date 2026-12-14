@@ -1,0 +1,730 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="TestSuite" time="193.001" tests="42" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="24"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\target\test-classes;C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\target\classes;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-java\4.27.0\selenium-java-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-api\4.27.0\selenium-api-4.27.0.jar;C:\Users\sayal\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v129\4.27.0\selenium-devtools-v129-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v130\4.27.0\selenium-devtools-v130-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v131\4.27.0\selenium-devtools-v131-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v85\4.27.0\selenium-devtools-v85-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-edge-driver\4.27.0\selenium-edge-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-firefox-driver\4.27.0\selenium-firefox-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-http\4.27.0\selenium-http-4.27.0.jar;C:\Users\sayal\.m2\repository\dev\failsafe\failsafe\3.3.2\failsafe-3.3.2.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-ie-driver\4.27.0\selenium-ie-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-remote-driver\4.27.0\selenium-remote-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\com\google\guava\guava\33.3.1-jre\guava-33.3.1-jre.jar;C:\Users\sayal\.m2\repository\com\google\guava\failureaccess\1.0.2\failureaccess-1.0.2.jar;C:\Users\sayal\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\sayal\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\sayal\.m2\repository\org\checkerframework\checker-qual\3.43.0\checker-qual-3.43.0.jar;C:\Users\sayal\.m2\repository\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\semconv\opentelemetry-semconv\1.25.0-alpha\opentelemetry-semconv-1.25.0-alpha.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-api\1.44.1\opentelemetry-api-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-context\1.44.1\opentelemetry-context-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-exporter-logging\1.44.1\opentelemetry-exporter-logging-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-common\1.44.1\opentelemetry-sdk-common-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-extension-autoconfigure-spi\1.44.1\opentelemetry-sdk-extension-autoconfigure-spi-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-extension-autoconfigure\1.44.1\opentelemetry-sdk-extension-autoconfigure-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-api-incubator\1.44.1-alpha\opentelemetry-api-incubator-1.44.1-alpha.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-trace\1.44.1\opentelemetry-sdk-trace-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk\1.44.1\opentelemetry-sdk-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-metrics\1.44.1\opentelemetry-sdk-metrics-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-logs\1.44.1\opentelemetry-sdk-logs-1.44.1.jar;C:\Users\sayal\.m2\repository\net\bytebuddy\byte-buddy\1.15.10\byte-buddy-1.15.10.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-os\4.27.0\selenium-os-4.27.0.jar;C:\Users\sayal\.m2\repository\org\apache\commons\commons-exec\1.4.0\commons-exec-1.4.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-safari-driver\4.27.0\selenium-safari-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-support\4.27.0\selenium-support-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-chrome-driver\4.27.0\selenium-chrome-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\com\google\auto\service\auto-service-annotations\1.1.1\auto-service-annotations-1.1.1.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-chromium-driver\4.27.0\selenium-chromium-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-json\4.27.0\selenium-json-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-manager\4.27.0\selenium-manager-4.27.0.jar;C:\Users\sayal\.m2\repository\org\testng\testng\7.8.0\testng-7.8.0.jar;C:\Users\sayal\.m2\repository\com\beust\jcommander\1.82\jcommander-1.82.jar;C:\Users\sayal\.m2\repository\org\webjars\jquery\3.6.1\jquery-3.6.1.jar;C:\Users\sayal\.m2\repository\io\github\bonigarcia\webdrivermanager\5.9.2\webdrivermanager-5.9.2.jar;C:\Users\sayal\.m2\repository\com\google\code\gson\gson\2.11.0\gson-2.11.0.jar;C:\Users\sayal\.m2\repository\com\google\errorprone\error_prone_annotations\2.27.0\error_prone_annotations-2.27.0.jar;C:\Users\sayal\.m2\repository\com\github\docker-java\docker-java\3.4.0\docker-java-3.4.0.jar;C:\Users\sayal\.m2\repository\com\github\docker-java\docker-java-core\3.4.0\docker-java-core-3.4.0.jar;C:\Users\sayal\.m2\repository\com\github\docker-java\docker-java-api\3.4.0\docker-java-api-3.4.0.jar;C:\Users\sayal\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.10.3\jackson-annotations-2.10.3.jar;C:\Users\sayal\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.10.3\jackson-databind-2.10.3.jar;C:\Users\sayal\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.10.3\jackson-core-2.10.3.jar;C:\Users\sayal\.m2\repository\org\slf4j\jcl-over-slf4j\1.7.30\jcl-over-slf4j-1.7.30.jar;C:\Users\sayal\.m2\repository\com\github\docker-java\docker-java-transport-httpclient5\3.4.0\docker-java-transport-httpclient5-3.4.0.jar;C:\Users\sayal\.m2\repository\com\github\docker-java\docker-java-transport\3.4.0\docker-java-transport-3.4.0.jar;C:\Users\sayal\.m2\repository\net\java\dev\jna\jna\5.13.0\jna-5.13.0.jar;C:\Users\sayal\.m2\repository\org\brotli\dec\0.1.2\dec-0.1.2.jar;C:\Users\sayal\.m2\repository\org\apache\commons\commons-lang3\3.15.0\commons-lang3-3.15.0.jar;C:\Users\sayal\.m2\repository\org\apache\commons\commons-compress\1.26.2\commons-compress-1.26.2.jar;C:\Users\sayal\.m2\repository\commons-codec\commons-codec\1.17.0\commons-codec-1.17.0.jar;C:\Users\sayal\.m2\repository\org\apache\httpcomponents\client5\httpclient5\5.2.1\httpclient5-5.2.1.jar;C:\Users\sayal\.m2\repository\org\apache\httpcomponents\core5\httpcore5\5.2\httpcore5-5.2.jar;C:\Users\sayal\.m2\repository\org\apache\httpcomponents\core5\httpcore5-h2\5.2\httpcore5-h2-5.2.jar;C:\Users\sayal\.m2\repository\org\slf4j\slf4j-api\2.0.9\slf4j-api-2.0.9.jar;C:\Users\sayal\.m2\repository\org\slf4j\slf4j-simple\2.0.9\slf4j-simple-2.0.9.jar;C:\Users\sayal\.m2\repository\commons-io\commons-io\2.13.0\commons-io-2.13.0.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="mvnd.terminalWidth" value="144"/>
+    <property name="user.timezone" value="Asia/Calcutta"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="24"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="IN"/>
+    <property name="sun.boot.library.path" value="C:\Tools\JDK24\bin"/>
+    <property name="sun.java.command" value="C:\Users\sayal\AppData\Local\Temp\surefire16501864024353327669\surefirebooter-20261103060120677_3.jar C:\Users\sayal\AppData\Local\Temp\surefire16501864024353327669 2026-11-03T06-01-20_358-jvmRun1 surefire-20261103060120677_1tmp surefire_0-20261103060120677_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\target\test-classes;C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\target\classes;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-java\4.27.0\selenium-java-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-api\4.27.0\selenium-api-4.27.0.jar;C:\Users\sayal\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v129\4.27.0\selenium-devtools-v129-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v130\4.27.0\selenium-devtools-v130-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v131\4.27.0\selenium-devtools-v131-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-devtools-v85\4.27.0\selenium-devtools-v85-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-edge-driver\4.27.0\selenium-edge-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-firefox-driver\4.27.0\selenium-firefox-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-http\4.27.0\selenium-http-4.27.0.jar;C:\Users\sayal\.m2\repository\dev\failsafe\failsafe\3.3.2\failsafe-3.3.2.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-ie-driver\4.27.0\selenium-ie-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-remote-driver\4.27.0\selenium-remote-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\com\google\guava\guava\33.3.1-jre\guava-33.3.1-jre.jar;C:\Users\sayal\.m2\repository\com\google\guava\failureaccess\1.0.2\failureaccess-1.0.2.jar;C:\Users\sayal\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\sayal\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\sayal\.m2\repository\org\checkerframework\checker-qual\3.43.0\checker-qual-3.43.0.jar;C:\Users\sayal\.m2\repository\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\semconv\opentelemetry-semconv\1.25.0-alpha\opentelemetry-semconv-1.25.0-alpha.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-api\1.44.1\opentelemetry-api-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-context\1.44.1\opentelemetry-context-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-exporter-logging\1.44.1\opentelemetry-exporter-logging-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-common\1.44.1\opentelemetry-sdk-common-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-extension-autoconfigure-spi\1.44.1\opentelemetry-sdk-extension-autoconfigure-spi-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-extension-autoconfigure\1.44.1\opentelemetry-sdk-extension-autoconfigure-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-api-incubator\1.44.1-alpha\opentelemetry-api-incubator-1.44.1-alpha.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-trace\1.44.1\opentelemetry-sdk-trace-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk\1.44.1\opentelemetry-sdk-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-metrics\1.44.1\opentelemetry-sdk-metrics-1.44.1.jar;C:\Users\sayal\.m2\repository\io\opentelemetry\opentelemetry-sdk-logs\1.44.1\opentelemetry-sdk-logs-1.44.1.jar;C:\Users\sayal\.m2\repository\net\bytebuddy\byte-buddy\1.15.10\byte-buddy-1.15.10.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-os\4.27.0\selenium-os-4.27.0.jar;C:\Users\sayal\.m2\repository\org\apache\commons\commons-exec\1.4.0\commons-exec-1.4.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-safari-driver\4.27.0\selenium-safari-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-support\4.27.0\selenium-support-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-chrome-driver\4.27.0\selenium-chrome-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\com\google\auto\service\auto-service-annotations\1.1.1\auto-service-annotations-1.1.1.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-chromium-driver\4.27.0\selenium-chromium-driver-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-json\4.27.0\selenium-json-4.27.0.jar;C:\Users\sayal\.m2\repository\org\seleniumhq\selenium\selenium-manager\4.27.0\selenium-manager-4.27.0.jar;C:\Users\sayal\.m2\repository\org\testng\testng\7.8.0\testng-7.8.0.jar;C:\Users\sayal\.m2\repository\com\beust\jcommander\1.82\jcommander-1.82.jar;C:\Users\sayal\.m2\repository\org\webjars\jquery\3.6.1\jquery-3.6.1.jar;C:\Users\sayal\.m2\repository\io\github\bonigarcia\webdrivermanager\5.9.2\webdrivermanager-5.9.2.jar;C:\Users\sayal\.m2\repository\com\google\code\gson\gson\2.11.0\gson-2.11.0.jar;C:\Users\sayal\.m2\repository\com\google\errorprone\error_prone_annotations\2.27.0\error_prone_annotations-2.27.0.jar;C:\Users\sayal\.m2\repository\com\github\docker-java\docker-java\3.4.0\docker-java-3.4.0.jar;C:\Users\sayal\.m2\repository\com\github\docker-java\docker-java-core\3.4.0\docker-java-core-3.4.0.jar;C:\Users\sayal\.m2\repository\com\github\docker-java\docker-java-api\3.4.0\docker-java-api-3.4.0.jar;C:\Users\sayal\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.10.3\jackson-annotations-2.10.3.jar;C:\Users\sayal\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.10.3\jackson-databind-2.10.3.jar;C:\Users\sayal\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.10.3\jackson-core-2.10.3.jar;C:\Users\sayal\.m2\repository\org\slf4j\jcl-over-slf4j\1.7.30\jcl-over-slf4j-1.7.30.jar;C:\Users\sayal\.m2\repository\com\github\docker-java\docker-java-transport-httpclient5\3.4.0\docker-java-transport-httpclient5-3.4.0.jar;C:\Users\sayal\.m2\repository\com\github\docker-java\docker-java-transport\3.4.0\docker-java-transport-3.4.0.jar;C:\Users\sayal\.m2\repository\net\java\dev\jna\jna\5.13.0\jna-5.13.0.jar;C:\Users\sayal\.m2\repository\org\brotli\dec\0.1.2\dec-0.1.2.jar;C:\Users\sayal\.m2\repository\org\apache\commons\commons-lang3\3.15.0\commons-lang3-3.15.0.jar;C:\Users\sayal\.m2\repository\org\apache\commons\commons-compress\1.26.2\commons-compress-1.26.2.jar;C:\Users\sayal\.m2\repository\commons-codec\commons-codec\1.17.0\commons-codec-1.17.0.jar;C:\Users\sayal\.m2\repository\org\apache\httpcomponents\client5\httpclient5\5.2.1\httpclient5-5.2.1.jar;C:\Users\sayal\.m2\repository\org\apache\httpcomponents\core5\httpcore5\5.2\httpcore5-5.2.jar;C:\Users\sayal\.m2\repository\org\apache\httpcomponents\core5\httpcore5-h2\5.2\httpcore5-h2-5.2.jar;C:\Users\sayal\.m2\repository\org\slf4j\slf4j-api\2.0.9\slf4j-api-2.0.9.jar;C:\Users\sayal\.m2\repository\org\slf4j\slf4j-simple\2.0.9\slf4j-simple-2.0.9.jar;C:\Users\sayal\.m2\repository\commons-io\commons-io\2.13.0\commons-io-2.13.0.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\sayal"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-07-15"/>
+    <property name="java.home" value="C:\Tools\JDK24"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code"/>
+    <property name="style.color" value="always"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\sayal\AppData\Local\Temp\surefire16501864024353327669\surefirebooter-20261103060120677_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="24.0.2+12"/>
+    <property name="user.name" value="sayal"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-24.0.2+12"/>
+    <property name="localRepository" value="C:\Users\sayal\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\sayal\AppData\Local\Temp\"/>
+    <property name="java.version" value="24.0.2"/>
+    <property name="user.dir" value="C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="maven.multiModuleProjectDirectory" value="C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Tools\JDK24\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;c:\Users\sayal\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;c:\Users\sayal\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli;C:\Program Files\Eclipse Adoptium\jdk-24.0.2+12-hotspot\bin;C:\Program Files\Eclipse Adoptium\jdk-17.0.16.8-hotspot\bin\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\Program Files\MongoDB\Server\8.2\bin;C:\Tools\maven-mvnd-1.0.3\maven-mvnd-1.0.3-windows-amd64\bin;C:\Program Files\nodejs\;C:\Tools\JDK24\bin;C:\Program Files\MySQL\MySQL Shell 8.0\bin\;C:\Users\sayal\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\sayal\AppData\Local\Programs\Python\Python313\;C:\Users\sayal\AppData\Local\Programs\Python\Launcher\;C:\Users\sayal\AppData\Local\Microsoft\WindowsApps;C:\Users\sayal\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\sayal\AppData\Local\GitHubDesktop\bin;C:\Users\sayal\AppData\Local\Programs\Windsurf\bin;C:\Users\sayal\AppData\Local\Pandoc\;C:\Users\sayal\AppData\Local\Programs\mongosh\;C:\Users\sayal\AppData\Local\Programs\Kiro\bin;C:\Users\sayal\AppData\Roaming\npm;C:\Users\sayal\AppData\Local\Programs\Devin\bin;C:\Users\sayal\AppData\Local\Programs\DockerDesktop\resources\bin;C:\ProgramData\sayal\GitHubDesktop\bin;c:\Users\sayal\.vscode\extensions\vscjava.vscode-java-debug-0.60.0\bundled\scripts\noConfigScripts;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="24.0.2+12"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="68.0"/>
+  </properties>
+  <testcase name="testValidLogin" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="8.654">
+    <system-out><![CDATA[...
+... TestNG 7.8.0 by Cédric Beust (cedric@beust.com)
+...
+
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC01: Valid Login
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\15_App_Login_Page.png
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\Figure_24_Edge_Browser_Opened.png
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\Figure_25_Selenium_Login_Fields.png
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\16_App_Dashboard.png
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\Figure_27_Selenium_Automation_After_Login.png
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\21_App_Budget_Dashboard.png
+✓ Test PASSED: User logged in successfully, Dashboard displayed
+]]></system-out>
+    <system-err><![CDATA[[main] INFO org.testng.internal.Utils - [XmlSuite] [WARN] 'parallel' value 'false' is no longer valid, defaulting to 'none'.
+Nov 03, 2026 6:01:24 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:01:24 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:01:27 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:01:27 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testInvalidEmailFormat" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.569">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC02: Invalid Email Format
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:01:37 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:01:37 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:01:39 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:01:39 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testSampleModeAcceptsNonemptyPassword" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.768">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC03: Demo Account Sign-In
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:01:41 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:01:41 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:01:42 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:01:42 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testLoginWithEmptyEmail" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.002">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC04: Empty Email Field
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:01:45 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:01:45 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:01:47 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:01:47 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testLoginWithEmptyPassword" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="0.956">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC05: Empty Password Field
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:01:49 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:01:49 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:01:50 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:01:50 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testLoginWithBothFieldsEmpty" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="0.968">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC06: Both Fields Empty
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:01:52 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:01:52 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:01:53 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:01:53 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testPasswordFieldIsPasswordType" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="0.817">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC07: Password Field Type
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:01:55 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:01:55 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:01:57 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:01:57 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testEmailFieldIsEmailType" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="0.803">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC08: Email Field Type
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:01:59 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:01:59 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:00 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:00 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testLoginWithInvalidCredentials" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.07">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC09: Invalid Credentials
+Error message displayed for invalid credentials
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:02 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:02 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:03 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:03 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testLoginFormValidationMessages" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="0.981">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC10: Form Validation Messages
+Validation messages shown: true
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:05 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:05 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:06 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:06 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testPasswordFieldMasking" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="0.674">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC11: Password Field Masking
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:08 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:08 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:09 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:09 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testEmailFieldPlaceholder" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="0.695">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC12: Email Field Placeholder
+Email placeholder: you@company.com
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:11 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:11 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:12 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:12 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testPasswordFieldPlaceholder" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="0.686">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC13: Password Field Placeholder
+Password placeholder: Enter your password
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:14 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:14 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:15 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:15 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testLoginButtonDisabledWhenEmpty" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="0.632">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC14: Login Button Disabled
+Login button disabled when empty: false
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:16 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:16 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:17 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:17 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testRememberMeCheckboxExists" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="0.624">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC15: Remember Me Checkbox
+Remember me checkbox not present in current UI
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:19 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:19 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:20 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:20 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testAddNewSupplier" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="3.457">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC16: Supplier Form Display
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\18_App_Add_Supplier.png
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\Figure_26_Selenium_Filling_Supplier_Form.png
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:22 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:22 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:23 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:23 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testSupplierSearchFiltersResults" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="2.374">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC18: Supplier Directory Search
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\17_App_Supplier_List.png
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:30 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:30 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:31 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:31 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testViewSupplierList" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.792">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC17: View Supplier List
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:35 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:35 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:36 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:36 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testSupplierFormRequiredFields" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="2.364">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC19: Supplier Form Required Fields
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:39 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:39 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:40 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:40 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testSupplierSearchFunctionality" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="3.069">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC20: Supplier Search Functionality
+Supplier search functionality tested
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:44 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:44 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:45 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:45 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testEditSupplierButtonExists" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.883">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC21: Edit Supplier Button
+Edit button not present in current UI
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:49 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:49 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:50 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:50 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testDeleteSupplierButtonExists" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.788">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC22: Delete Supplier Button
+Delete button not present in current UI
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:54 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:54 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:55 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:55 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testCreatePurchaseOrder" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="3.362">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC24: Purchase Order Form Display
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\20_App_PurchaseOrders_List.png
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\19_App_PurchaseOrder.png
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\Figure_27_Selenium_In_Action_Purchase_Order.png
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:02:58 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:02:58 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:02:59 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:02:59 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testPurchaseOrderRequiresOrderDetails" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="2.039">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC31: Purchase Order Required Details
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:04 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:04 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:03:05 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:03:05 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testViewPurchaseOrdersList" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="2.162">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC23: View Purchase Orders List
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:08 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:08 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:03:09 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:03:09 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testPurchaseOrderHasSupplierDropdown" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="2.264">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC25: Purchase Order Supplier Dropdown
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:13 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:13 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:03:14 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:03:14 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testPurchaseOrderHasDeliveryDate" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="2.194">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC26: Purchase Order Delivery Date
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:18 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:18 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:03:19 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:03:19 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testPurchaseOrderHasItemSelection" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="2.968">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC27: Purchase Order Item Selection
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:22 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:22 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:03:24 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:03:24 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testPurchaseOrderHasQuantityField" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="2.847">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC28: Purchase Order Quantity Field
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:29 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:29 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:03:30 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:03:30 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testPurchaseOrderHasPriceField" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="3.144">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC29: Purchase Order Price Field
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:34 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:34 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:03:35 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:03:35 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testPurchaseOrderListHasSearch" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="2.558">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC30: Purchase Order List Search
+Purchase order search field found
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:40 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:40 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:03:41 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:03:41 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testPurchaseManagerInventoryNavigationHidden" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="2.464">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC34: Purchase Manager Inventory Navigation
+Screenshot saved: C:\Users\sayal\Downloads\ProcureMax_SaaS\ProcureMax_SaaS be\ProcureMax_STQA_Complete\ProcureMax_STQA_Complete\02_Code\..\05_Screenshots\App_Screens\Figure_20_Inventory_Navigation_Access_Check.png
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:45 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:45 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:03:46 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:03:46 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testInventoryManagerCanViewInventory" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.864">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC32: Inventory Manager View Access
+Inventory navigation items found: 0
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:50 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:50 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:03:51 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:03:51 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testInventoryListDisplaysItems" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.701">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC33: Inventory List Display
+Inventory not accessible for current role - test skipped for this role
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:55 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:55 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:03:56 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:03:56 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testLowStockItemsHighlighted" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.764">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC35: Low Stock Highlighting
+Inventory not accessible for current role
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:03:59 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:03:59 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:04:00 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:04:00 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testAddInventoryItemButtonExists" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.687">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC36: Add Inventory Item Button
+Inventory not accessible for current role
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:04:04 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:04:04 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:04:05 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:04:05 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testInventorySearchFunctionality" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.755">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC37: Inventory Search Functionality
+Inventory not accessible for current role
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:04:08 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:04:08 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:04:09 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:04:09 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testInventoryHasItemDetails" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.907">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC38: Inventory Item Details
+Inventory not accessible for current role
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:04:12 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:04:12 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:04:13 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:04:13 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testInventoryHasCategoryFilter" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.657">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC39: Inventory Category Filter
+Inventory not accessible for current role
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:04:16 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:04:16 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:04:17 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:04:17 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testDashboardDisplaysOverview" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.734">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC36: Dashboard Overview
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:04:20 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:04:20 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:04:22 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:04:22 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testBudgetReportsAccessible" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="2.499">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC37: Budget & Reports Access
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:04:25 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:04:25 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:04:26 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:04:26 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+  <testcase name="testReorderRequestsAccessible" classname="com.procuremax.tests.ProcureMax_Selenium_Tests" time="1.983">
+    <system-out><![CDATA[✓ Test Cleanup: Browser closed
+✓ Test Setup: Microsoft Edge browser initialized
+→ Test TC38: Reorder Requests Access
+]]></system-out>
+    <system-err><![CDATA[Nov 03, 2026 6:04:30 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: Exception managing MicrosoftEdge: error sending request for url (https://msedgedriver.azureedge.net/LATEST_RELEASE_156_WINDOWS)
+Nov 03, 2026 6:04:30 AM org.openqa.selenium.manager.SeleniumManager lambda$runCommand$1
+WARNING: The msedgedriver version (155.0.4283.45) detected in PATH at C:\WINDOWS\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (156.0.4314.50); currently, msedgedriver  is recommended for MicrosoftEdge 156.*, so it is advised to delete the driver in PATH and retry
+Nov 03, 2026 6:04:31 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 156
+Nov 03, 2026 6:04:31 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 156.0.4314.50. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.27.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+]]></system-err>
+  </testcase>
+</testsuite>

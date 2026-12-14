@@ -1,0 +1,20 @@
+ProcureMax STQA environment verification
+COMMAND: java -version
+openjdk version "24.0.2" 2025-07-15
+OpenJDK Runtime Environment Temurin-24.0.2+12 (build 24.0.2+12)
+OpenJDK 64-Bit Server VM Temurin-24.0.2+12 (build 24.0.2+12, mixed mode, sharing)
+
+COMMAND: mvnd -version
+Sep 27, 2026 12:28:01 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[main] WARNING org.jline - Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+Apache Maven Daemon (mvnd) 1.0.3 windows-amd64 native client (824a1fd42088e27dec6cc7cc392b9122379e7bf0)
+Terminal: org.jline.terminal.impl.DumbTerminal
+Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+Maven home: C:\Tools\maven-mvnd-1.0.3\maven-mvnd-1.0.3-windows-amd64\mvn
+Java version: 24.0.2, vendor: Eclipse Adoptium, runtime: C:\Tools\JDK24
+Default locale: en_IN, platform encoding: UTF-8
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+
+Chrome executable file version:
+153.0.8010.53

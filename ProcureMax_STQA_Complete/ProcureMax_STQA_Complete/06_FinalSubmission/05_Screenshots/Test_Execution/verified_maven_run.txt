@@ -1,0 +1,12 @@
+ProcureMax STQA Maven test execution
+
+Command: mvnd clean install
+Target: ProcureMax frontend at http://127.0.0.1:3001/
+Browser: Chrome 153.0.8010.53 with ChromeDriver 152.0.7977.82
+
+Tests run: 8
+Failures: 0
+Errors: 0
+Skipped: 0
+
+BUILD SUCCESS

@@ -21,7 +21,6 @@ import {
   SelectValue,
 } from "./ui/select";
 import { Search, Plus, CheckCircle, XCircle, Clock, ArrowRight } from "lucide-react";
-import { mockReorderRequests } from "../lib/mockData";
 
 interface ReorderRequestsModuleProps {
   onCreateRequest?: () => void;
@@ -30,7 +29,7 @@ interface ReorderRequestsModuleProps {
 export function ReorderRequestsModule({ onCreateRequest }: ReorderRequestsModuleProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
-  const { updateReorderRequest } = useData();
+  const { updateReorderRequest, reorderRequests } = useData();
 
   const getStatusBadgeVariant = (status: string) => {
     switch (status) {
@@ -65,7 +64,7 @@ export function ReorderRequestsModule({ onCreateRequest }: ReorderRequestsModule
     }
   };
 
-  const filteredRequests = mockReorderRequests.filter((request) => {
+  const filteredRequests = reorderRequests.filter((request) => {
     const matchesSearch = 
       request.productName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       request.requestedBy.toLowerCase().includes(searchQuery.toLowerCase());
@@ -73,9 +72,9 @@ export function ReorderRequestsModule({ onCreateRequest }: ReorderRequestsModule
     return matchesSearch && matchesStatus;
   });
 
-  const pendingCount = mockReorderRequests.filter(r => r.status === 'pending').length;
-  const approvedCount = mockReorderRequests.filter(r => r.status === 'approved').length;
-  const convertedCount = mockReorderRequests.filter(r => r.status === 'converted').length;
+  const pendingCount = reorderRequests.filter(r => r.status === 'pending').length;
+  const approvedCount = reorderRequests.filter(r => r.status === 'approved').length;
+  const convertedCount = reorderRequests.filter(r => r.status === 'converted').length;
 
   return (
     <div className="space-y-6">
@@ -97,7 +96,7 @@ export function ReorderRequestsModule({ onCreateRequest }: ReorderRequestsModule
           <CardContent className="pt-6">
             <div className="space-y-1">
               <p className="text-muted-foreground">Total Requests</p>
-              <div className="text-2xl">{mockReorderRequests.length}</div>
+              <div className="text-2xl">{reorderRequests.length}</div>
             </div>
           </CardContent>
         </Card>
@@ -254,7 +253,7 @@ export function ReorderRequestsModule({ onCreateRequest }: ReorderRequestsModule
       </Card>
 
       <div className="text-muted-foreground">
-        Showing {filteredRequests.length} of {mockReorderRequests.length} requests
+        Showing {filteredRequests.length} of {reorderRequests.length} requests
       </div>
     </div>
   );

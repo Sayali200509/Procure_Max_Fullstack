@@ -4,10 +4,11 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { ProcureMaxLogo } from "./ProcureMaxLogo";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 interface LoginScreenProps {
-  onLogin: (email: string) => void;
+  onLogin: (email: string, password: string) => Promise<void>;
 }
 
 export function LoginScreen({ onLogin }: LoginScreenProps) {
@@ -16,10 +17,18 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
     password: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, you would validate credentials here
-    onLogin(credentials.email || "user@procuremax.com");
+    setIsSubmitting(true);
+    try {
+      await onLogin(credentials.email.trim(), credentials.password);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Sign in failed");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -76,14 +85,15 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                 required
               />
             </div>
-            <Button type="submit" className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700">
+            <Button type="submit" disabled={isSubmitting} className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700">
+              {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Sign In
             </Button>
           </form>
 
           <div className="mt-6 text-center">
             <p className="text-xs text-muted-foreground">
-              Sample data only - No real authentication required
+              Demo accounts use the password Password@123 (e.g. michael.chen@procuremax.com)
             </p>
           </div>
         </CardContent>

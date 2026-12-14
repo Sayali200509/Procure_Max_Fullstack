@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-current.dtd">
+<suite name="ProcureMax Test Suite" verbose="2" parallel="false">
+    <test name="Authentication Tests">
+        <classes>
+            <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+                <methods>
+                    <include name="testValidLogin"/>
+                    <include name="testInvalidEmailFormat"/>
+                    <include name="testSampleModeAcceptsNonemptyPassword"/>
+                    <include name="testLoginWithEmptyEmail"/>
+                    <include name="testLoginWithEmptyPassword"/>
+                    <include name="testLoginWithBothFieldsEmpty"/>
+                    <include name="testPasswordFieldIsPasswordType"/>
+                    <include name="testEmailFieldIsEmailType"/>
+                    <include name="testLoginWithInvalidCredentials"/>
+                    <include name="testLoginFormValidationMessages"/>
+                    <include name="testPasswordFieldMasking"/>
+                    <include name="testEmailFieldPlaceholder"/>
+                    <include name="testPasswordFieldPlaceholder"/>
+                    <include name="testLoginButtonDisabledWhenEmpty"/>
+                    <include name="testRememberMeCheckboxExists"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Supplier Management Tests">
+        <classes>
+            <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+                <methods>
+                    <include name="testAddNewSupplier"/>
+                    <include name="testSupplierSearchFiltersResults"/>
+                    <include name="testViewSupplierList"/>
+                    <include name="testSupplierFormRequiredFields"/>
+                    <include name="testSupplierSearchFunctionality"/>
+                    <include name="testEditSupplierButtonExists"/>
+                    <include name="testDeleteSupplierButtonExists"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Purchase Order Tests">
+        <classes>
+            <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+                <methods>
+                    <include name="testCreatePurchaseOrder"/>
+                    <include name="testPurchaseOrderRequiresOrderDetails"/>
+                    <include name="testViewPurchaseOrdersList"/>
+                    <include name="testPurchaseOrderHasSupplierDropdown"/>
+                    <include name="testPurchaseOrderHasDeliveryDate"/>
+                    <include name="testPurchaseOrderHasItemSelection"/>
+                    <include name="testPurchaseOrderHasQuantityField"/>
+                    <include name="testPurchaseOrderHasPriceField"/>
+                    <include name="testPurchaseOrderListHasSearch"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Inventory Tests">
+        <classes>
+            <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+                <methods>
+                    <include name="testPurchaseManagerInventoryNavigationHidden"/>
+                    <include name="testInventoryManagerCanViewInventory"/>
+                    <include name="testInventoryListDisplaysItems"/>
+                    <include name="testLowStockItemsHighlighted"/>
+                    <include name="testAddInventoryItemButtonExists"/>
+                    <include name="testInventorySearchFunctionality"/>
+                    <include name="testInventoryHasItemDetails"/>
+                    <include name="testInventoryHasCategoryFilter"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Budget &amp; Dashboard Tests">
+        <classes>
+            <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+                <methods>
+                    <include name="testDashboardDisplaysOverview"/>
+                    <include name="testBudgetReportsAccessible"/>
+                    <include name="testReorderRequestsAccessible"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

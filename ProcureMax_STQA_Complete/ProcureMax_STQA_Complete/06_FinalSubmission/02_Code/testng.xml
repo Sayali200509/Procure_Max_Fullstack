@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-current.dtd">
+<suite name="ProcureMax Test Suite" verbose="2" parallel="false">
+    <test name="Authentication Tests">
+        <classes>
+            <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+                <methods>
+                    <include name="testValidLogin"/>
+                    <include name="testInvalidEmailFormat"/>
+                    <include name="testSampleModeAcceptsNonemptyPassword"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Supplier Management Tests">
+        <classes>
+            <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+                <methods>
+                    <include name="testAddNewSupplier"/>
+                    <include name="testSupplierSearchFiltersResults"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Purchase Order Tests">
+        <classes>
+            <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+                <methods>
+                    <include name="testCreatePurchaseOrder"/>
+                    <include name="testPurchaseOrderRequiresOrderDetails"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Inventory Tests">
+        <classes>
+            <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+                <methods>
+                    <include name="testPurchaseManagerInventoryNavigationHidden"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

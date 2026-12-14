@@ -1,3 +1,4 @@
+import { useData } from "../lib/dataContext";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
@@ -9,7 +10,6 @@ import {
   TableHeader,
   TableRow,
 } from "./ui/table";
-import { mockBudgetSummary, mockPurchaseOrders } from "../lib/mockData";
 import { Progress } from "./ui/progress";
 import { TrendingUp, TrendingDown, IndianRupee, AlertTriangle, Download } from "lucide-react";
 import { formatCurrency } from "../lib/utils";
@@ -31,13 +31,14 @@ import {
 } from "recharts";
 
 export function BudgetModule() {
-  const totalAllocated = mockBudgetSummary.reduce((sum, dept) => sum + dept.allocatedBudget, 0);
-  const totalCommitted = mockBudgetSummary.reduce((sum, dept) => sum + dept.committedSpend, 0);
-  const totalVariance = mockBudgetSummary.reduce((sum, dept) => sum + dept.variance, 0);
+  const { budgetSummaries } = useData();
+  const totalAllocated = budgetSummaries.reduce((sum, dept) => sum + dept.allocatedBudget, 0);
+  const totalCommitted = budgetSummaries.reduce((sum, dept) => sum + dept.committedSpend, 0);
+  const totalVariance = budgetSummaries.reduce((sum, dept) => sum + dept.variance, 0);
   const utilizationRate = (totalCommitted / totalAllocated) * 100;
 
   // Prepare chart data
-  const budgetData = mockBudgetSummary.map(dept => ({
+  const budgetData = budgetSummaries.map(dept => ({
     id: dept.id,
     name: dept.department,
     allocated: dept.allocatedBudget / 1000,
@@ -45,13 +46,13 @@ export function BudgetModule() {
     variance: dept.variance / 1000,
   }));
 
-  const utilizationData = mockBudgetSummary.map(dept => ({
+  const utilizationData = budgetSummaries.map(dept => ({
     id: dept.id,
     name: dept.department,
     utilization: ((dept.committedSpend / dept.allocatedBudget) * 100).toFixed(1),
   }));
 
-  const departmentSpendData = mockBudgetSummary.map(dept => ({
+  const departmentSpendData = budgetSummaries.map(dept => ({
     id: dept.id,
     name: dept.department,
     value: dept.committedSpend,
@@ -78,7 +79,7 @@ export function BudgetModule() {
         <Button variant="outline" onClick={() => {
           // Generate CSV data
           const headers = ["Department", "Fiscal Period", "Allocated Budget", "Committed Spend", "Variance", "Utilization %"];
-          const rows = mockBudgetSummary.map(dept => {
+          const rows = budgetSummaries.map(dept => {
             const utilization = ((dept.committedSpend / dept.allocatedBudget) * 100).toFixed(1);
             return [
               dept.department,
@@ -244,7 +245,7 @@ export function BudgetModule() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {mockBudgetSummary.map((dept) => {
+              {budgetSummaries.map((dept) => {
                 const utilization = (dept.committedSpend / dept.allocatedBudget) * 100;
                 const isOverBudget = utilization > 95;
                 const isNearLimit = utilization > 85 && utilization <= 95;
@@ -311,7 +312,7 @@ export function BudgetModule() {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            {mockBudgetSummary
+            {budgetSummaries
               .filter(dept => (dept.committedSpend / dept.allocatedBudget) * 100 > 85)
               .map((dept) => {
                 const utilization = (dept.committedSpend / dept.allocatedBudget) * 100;
@@ -341,7 +342,7 @@ export function BudgetModule() {
                   </div>
                 );
               })}
-            {mockBudgetSummary.every(dept => (dept.committedSpend / dept.allocatedBudget) * 100 <= 85) && (
+            {budgetSummaries.every(dept => (dept.committedSpend / dept.allocatedBudget) * 100 <= 85) && (
               <div className="text-center py-8 text-muted-foreground">
                 No budget alerts at this time
               </div>

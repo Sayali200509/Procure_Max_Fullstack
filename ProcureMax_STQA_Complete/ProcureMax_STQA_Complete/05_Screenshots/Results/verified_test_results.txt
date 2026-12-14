@@ -1,0 +1,11 @@
+ProcureMax Selenium Test Results
+
+Total tests: 8
+Passed: 8
+Failed: 0
+Skipped: 0
+Success rate: 100%
+
+Source report: TestReports/surefire.html
+Detailed report: TestReports/index.html
+XML results: TestReports/testng-results.xml

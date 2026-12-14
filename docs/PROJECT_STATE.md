@@ -51,3 +51,10 @@ Updated: 2026-09-21
 4. Implement one secured vertical slice (suppliers or purchase orders) with DTOs, validation, audit logging, and tests.
 5. Replace the corresponding frontend mock context with the secured backend API and Supabase session flow.
 6. Align the remaining frontend API types and backend schema before enabling additional modules.
+
+## Update 2026-10-13 - working backend added
+
+- `backend/` is now an Express + SQLite + JWT API (see `backend/README.md`). The earlier NestJS foundation is kept in `backend_nestjs_legacy/`.
+- The frontend now signs in against `/api/auth/login` and loads/saves all modules (purchase orders, suppliers, inventory,
+  reorder requests, quotations, invoices, budgets, users) through the API; data persists across reloads.
+- Not done: Supabase Auth, Prisma/Postgres, multi-tenant `organizationId`, file attachments, a PO created from a converted reorder request.

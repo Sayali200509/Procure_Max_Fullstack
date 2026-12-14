@@ -20,7 +20,7 @@ import {
 } from "./ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Search, ArrowLeft, CheckCircle, XCircle, Clock } from "lucide-react";
-import { mockQuotations, Quotation } from "../lib/mockData";
+import { Quotation } from "../lib/mockData";
 import { Separator } from "./ui/separator";
 import { formatCurrency } from "../lib/utils";
 import { toast } from "sonner";
@@ -30,7 +30,7 @@ export function QuotationsModule() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [selectedRFQ, setSelectedRFQ] = useState<string | null>(null);
-  const { updateQuotation } = useData();
+  const { updateQuotation, quotations } = useData();
 
   const getStatusBadgeVariant = (status: string) => {
     switch (status) {
@@ -42,7 +42,7 @@ export function QuotationsModule() {
     }
   };
 
-  const filteredQuotations = mockQuotations.filter((quote) => {
+  const filteredQuotations = quotations.filter((quote) => {
     const matchesSearch = 
       quote.rfqNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
       quote.supplierName?.toLowerCase().includes(searchQuery.toLowerCase());
@@ -51,7 +51,7 @@ export function QuotationsModule() {
   });
 
   // Group quotations by RFQ number for comparison view
-  const rfqGroups = mockQuotations.reduce((acc, quote) => {
+  const rfqGroups = quotations.reduce((acc, quote) => {
     if (!acc[quote.rfqNumber]) {
       acc[quote.rfqNumber] = [];
     }
@@ -181,8 +181,8 @@ export function QuotationsModule() {
     );
   }
 
-  const pendingCount = mockQuotations.filter(q => q.status === 'pending').length;
-  const acceptedCount = mockQuotations.filter(q => q.status === 'accepted').length;
+  const pendingCount = quotations.filter(q => q.status === 'pending').length;
+  const acceptedCount = quotations.filter(q => q.status === 'accepted').length;
   const totalRFQs = Object.keys(rfqGroups).length;
 
   return (

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -31,6 +31,7 @@ import { Switch } from "./ui/switch";
 import { UserPlus, Pencil, Trash2, Search, Shield, CheckCircle, XCircle } from "lucide-react";
 import { UserRole, roleLabels, roleColors } from "../lib/roleContext";
 import { toast } from "sonner";
+import { usersApi, SystemUserDto } from "../lib/apiClient";
 
 interface SystemUser {
   id: number;
@@ -43,61 +44,19 @@ interface SystemUser {
   createdAt: string;
 }
 
-const mockSystemUsers: SystemUser[] = [
-  {
-    id: 1,
-    name: 'Sarah Johnson',
-    email: 'sarah.johnson@procuremax.com',
-    role: 'account-manager',
-    department: 'Finance',
-    active: true,
-    lastLogin: '2025-10-17T09:30:00',
-    createdAt: '2024-01-15',
-  },
-  {
-    id: 2,
-    name: 'David Miller',
-    email: 'david.miller@procuremax.com',
-    role: 'inventory-officer',
-    department: 'Warehouse',
-    active: true,
-    lastLogin: '2025-10-17T08:15:00',
-    createdAt: '2024-02-20',
-  },
-  {
-    id: 3,
-    name: 'TechPro Solutions',
-    email: 'sales@techpro.com',
-    role: 'vendor',
-    department: 'External Supplier',
-    active: true,
-    lastLogin: '2025-10-16T14:22:00',
-    createdAt: '2024-03-10',
-  },
-  {
-    id: 4,
-    name: 'Michael Chen',
-    email: 'michael.chen@procuremax.com',
-    role: 'purchase-manager',
-    department: 'Procurement',
-    active: true,
-    lastLogin: '2025-10-17T10:05:00',
-    createdAt: '2024-01-10',
-  },
-  {
-    id: 5,
-    name: 'Emily Davis',
-    email: 'emily.davis@procuremax.com',
-    role: 'inventory-officer',
-    department: 'Warehouse',
-    active: false,
-    lastLogin: '2025-09-30T16:45:00',
-    createdAt: '2024-04-05',
-  },
-];
-
 export function UserManagement() {
-  const [users, setUsers] = useState<SystemUser[]>(mockSystemUsers);
+  const [users, setUsers] = useState<SystemUser[]>([]);
+
+  const toSystemUser = (u: SystemUserDto): SystemUser => ({
+    id: u.id, name: u.name, email: u.email, role: u.role, department: u.department || '',
+    active: u.active, lastLogin: u.lastLogin ?? undefined, createdAt: u.createdAt,
+  });
+
+  useEffect(() => {
+    usersApi.getAll()
+      .then(list => setUsers(list.map(toSystemUser)))
+      .catch(e => toast.error(e instanceof Error ? e.message : 'Failed to load users'));
+  }, []);
   const [searchQuery, setSearchQuery] = useState('');
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [editingUser, setEditingUser] = useState<SystemUser | null>(null);
@@ -115,53 +74,65 @@ export function UserManagement() {
     user.department.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const handleAddUser = () => {
+  const handleAddUser = async () => {
     if (!newUser.name || !newUser.email || !newUser.role || !newUser.department) {
       toast.error('Please fill in all required fields');
       return;
     }
 
-    const user: SystemUser = {
-      id: Math.max(...users.map(u => u.id)) + 1,
-      name: newUser.name!,
-      email: newUser.email!,
-      role: newUser.role as UserRole,
-      department: newUser.department!,
-      active: newUser.active ?? true,
-      createdAt: new Date().toISOString().split('T')[0],
-    };
-
-    setUsers([...users, user]);
-    setShowAddDialog(false);
-    setNewUser({
-      name: '',
-      email: '',
-      role: 'vendor',
-      department: '',
-      active: true,
-    });
-    toast.success('User created successfully');
+    try {
+      const created = await usersApi.create({
+        name: newUser.name!,
+        email: newUser.email!,
+        role: newUser.role as UserRole,
+        department: newUser.department!,
+        active: newUser.active ?? true,
+      });
+      setUsers(prev => [...prev, toSystemUser(created)]);
+      setShowAddDialog(false);
+      setNewUser({ name: '', email: '', role: 'vendor', department: '', active: true });
+      toast.success('User created. Their initial password is Password@123 - ask them to change it.');
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Failed to create user');
+    }
   };
 
-  const handleUpdateUser = () => {
+  const handleUpdateUser = async () => {
     if (!editingUser) return;
 
-    setUsers(users.map(u => u.id === editingUser.id ? editingUser : u));
-    setEditingUser(null);
-    toast.success('User updated successfully');
+    try {
+      const saved = await usersApi.update(editingUser.id, {
+        name: editingUser.name, email: editingUser.email, role: editingUser.role,
+        department: editingUser.department, active: editingUser.active,
+      });
+      setUsers(prev => prev.map(u => (u.id === saved.id ? toSystemUser(saved) : u)));
+      setEditingUser(null);
+      toast.success('User updated successfully');
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Failed to update user');
+    }
   };
 
-  const handleToggleActive = (userId: number) => {
-    setUsers(users.map(u => 
-      u.id === userId ? { ...u, active: !u.active } : u
-    ));
-    toast.success('User status updated');
+  const handleToggleActive = async (userId: number) => {
+    const user = users.find(u => u.id === userId);
+    if (!user) return;
+    try {
+      const saved = await usersApi.update(userId, { active: !user.active });
+      setUsers(prev => prev.map(u => (u.id === userId ? toSystemUser(saved) : u)));
+      toast.success('User status updated');
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Failed to update user');
+    }
   };
 
-  const handleDeleteUser = (userId: number) => {
-    if (confirm('Are you sure you want to delete this user?')) {
-      setUsers(users.filter(u => u.id !== userId));
+  const handleDeleteUser = async (userId: number) => {
+    if (!confirm('Are you sure you want to delete this user?')) return;
+    try {
+      await usersApi.delete(userId);
+      setUsers(prev => prev.filter(u => u.id !== userId));
       toast.success('User deleted successfully');
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Failed to delete user');
     }
   };
 

@@ -1,0 +1,16 @@
+
+Mode   Name                                             
+----   ----                                             
+dar--l 01_Documentation                                 
+dar--l 02_Code                                          
+dar--l 03_Guides                                        
+dar--l 04_Scripts                                       
+dar--l 05_Screenshots                                   
+dar--l 06_FinalSubmission                               
+dar--l {01_Documentation,02_Code,03_Guides,04_Scripts...
+-a---l PROJECT_SUMMARY.txt                              
+-a---l QUICK_START_CHECKLIST.txt                        
+-a---l README.md                                        
+
+
+

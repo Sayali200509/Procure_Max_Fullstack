@@ -1,0 +1,6 @@
+COMMAND: mvnd -version
+
+Apache Maven Daemon 1.0.3
+Apache Maven 3.9.11
+Java version: 24.0.2
+OS name: Windows 11, amd64

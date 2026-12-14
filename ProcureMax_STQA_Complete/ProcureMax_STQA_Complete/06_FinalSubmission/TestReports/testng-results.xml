@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-09-27T12:29:52 IST" name="ProcureMax Test Suite" finished-at="2026-09-27T12:30:22 IST" duration-ms="30594">
+    <groups>
+    </groups>
+    <test started-at="2026-09-27T12:29:52 IST" name="Authentication Tests" finished-at="2026-09-27T12:30:04 IST" duration-ms="12757">
+      <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@149e0f5d]" started-at="2026-09-27T12:29:52 IST" name="setUp" finished-at="2026-09-27T12:29:55 IST" duration-ms="3008" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="testValidLogin()[pri:1, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@149e0f5d]" started-at="2026-09-27T12:29:55 IST" name="testValidLogin" description="TC01: Valid login with correct credentials" finished-at="2026-09-27T12:29:58 IST" duration-ms="3657" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testValidLogin -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@149e0f5d]" started-at="2026-09-27T12:29:58 IST" name="tearDown" finished-at="2026-09-27T12:29:59 IST" duration-ms="209" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@149e0f5d]" started-at="2026-09-27T12:29:59 IST" name="setUp" finished-at="2026-09-27T12:30:00 IST" duration-ms="1008" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="testInvalidEmailFormat()[pri:2, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@149e0f5d]" started-at="2026-09-27T12:30:00 IST" name="testInvalidEmailFormat" description="TC02: Login with invalid email format" finished-at="2026-09-27T12:30:01 IST" duration-ms="1570" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testInvalidEmailFormat -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@149e0f5d]" started-at="2026-09-27T12:30:01 IST" name="tearDown" finished-at="2026-09-27T12:30:01 IST" duration-ms="216" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@149e0f5d]" started-at="2026-09-27T12:30:01 IST" name="setUp" finished-at="2026-09-27T12:30:02 IST" duration-ms="927" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="testSampleModeAcceptsNonemptyPassword()[pri:3, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@149e0f5d]" started-at="2026-09-27T12:30:02 IST" name="testSampleModeAcceptsNonemptyPassword" description="TC03: Sample mode accepts nonempty sign-in fields" finished-at="2026-09-27T12:30:04 IST" duration-ms="1797" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSampleModeAcceptsNonemptyPassword -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@149e0f5d]" started-at="2026-09-27T12:30:04 IST" name="tearDown" finished-at="2026-09-27T12:30:04 IST" duration-ms="320" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.procuremax.tests.ProcureMax_Selenium_Tests -->
+    </test> <!-- Authentication Tests -->
+    <test started-at="2026-09-27T12:30:04 IST" name="Supplier Management Tests" finished-at="2026-09-27T12:30:12 IST" duration-ms="7678">
+      <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@3daa422a]" started-at="2026-09-27T12:30:04 IST" name="setUp" finished-at="2026-09-27T12:30:05 IST" duration-ms="949" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="testAddNewSupplier()[pri:10, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@3daa422a]" started-at="2026-09-27T12:30:05 IST" name="testAddNewSupplier" description="TC16: Add new supplier" finished-at="2026-09-27T12:30:08 IST" duration-ms="3032" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testAddNewSupplier -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@3daa422a]" started-at="2026-09-27T12:30:08 IST" name="tearDown" finished-at="2026-09-27T12:30:09 IST" duration-ms="227" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@3daa422a]" started-at="2026-09-27T12:30:09 IST" name="setUp" finished-at="2026-09-27T12:30:10 IST" duration-ms="998" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="testSupplierSearchFiltersResults()[pri:11, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@3daa422a]" started-at="2026-09-27T12:30:10 IST" name="testSupplierSearchFiltersResults" description="TC18: Supplier directory search filters rows" finished-at="2026-09-27T12:30:12 IST" duration-ms="2273" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSupplierSearchFiltersResults -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@3daa422a]" started-at="2026-09-27T12:30:12 IST" name="tearDown" finished-at="2026-09-27T12:30:12 IST" duration-ms="195" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.procuremax.tests.ProcureMax_Selenium_Tests -->
+    </test> <!-- Supplier Management Tests -->
+    <test started-at="2026-09-27T12:30:12 IST" name="Purchase Order Tests" finished-at="2026-09-27T12:30:19 IST" duration-ms="7118">
+      <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@1cbbffcd]" started-at="2026-09-27T12:30:12 IST" name="setUp" finished-at="2026-09-27T12:30:13 IST" duration-ms="1056" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="testCreatePurchaseOrder()[pri:20, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@1cbbffcd]" started-at="2026-09-27T12:30:13 IST" name="testCreatePurchaseOrder" description="TC24: Create new purchase order" finished-at="2026-09-27T12:30:16 IST" duration-ms="2717" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testCreatePurchaseOrder -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@1cbbffcd]" started-at="2026-09-27T12:30:16 IST" name="tearDown" finished-at="2026-09-27T12:30:16 IST" duration-ms="227" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@1cbbffcd]" started-at="2026-09-27T12:30:16 IST" name="setUp" finished-at="2026-09-27T12:30:17 IST" duration-ms="922" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="testPurchaseOrderRequiresOrderDetails()[pri:21, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@1cbbffcd]" started-at="2026-09-27T12:30:17 IST" name="testPurchaseOrderRequiresOrderDetails" description="TC31: Purchase order requires details before proceeding" finished-at="2026-09-27T12:30:19 IST" duration-ms="1968" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testPurchaseOrderRequiresOrderDetails -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@1cbbffcd]" started-at="2026-09-27T12:30:19 IST" name="tearDown" finished-at="2026-09-27T12:30:19 IST" duration-ms="226" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.procuremax.tests.ProcureMax_Selenium_Tests -->
+    </test> <!-- Purchase Order Tests -->
+    <test started-at="2026-09-27T12:30:19 IST" name="Inventory Tests" finished-at="2026-09-27T12:30:22 IST" duration-ms="2963">
+      <class name="com.procuremax.tests.ProcureMax_Selenium_Tests">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@3d51f06e]" started-at="2026-09-27T12:30:19 IST" name="setUp" finished-at="2026-09-27T12:30:20 IST" duration-ms="922" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="testPurchaseManagerInventoryNavigationHidden()[pri:30, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@3d51f06e]" started-at="2026-09-27T12:30:20 IST" name="testPurchaseManagerInventoryNavigationHidden" description="TC34: Purchase Manager navigation hides inventory" finished-at="2026-09-27T12:30:22 IST" duration-ms="1827" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testPurchaseManagerInventoryNavigationHidden -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.procuremax.tests.ProcureMax_Selenium_Tests@3d51f06e]" started-at="2026-09-27T12:30:22 IST" name="tearDown" finished-at="2026-09-27T12:30:22 IST" duration-ms="212" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.procuremax.tests.ProcureMax_Selenium_Tests -->
+    </test> <!-- Inventory Tests -->
+  </suite> <!-- ProcureMax Test Suite -->
+</testng-results>

@@ -1,3 +1,4 @@
+import { useData } from "../lib/dataContext";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
@@ -19,7 +20,7 @@ import {
   TabsTrigger,
 } from "./ui/tabs";
 import { Search, Plus, Building2, Mail, Phone, MapPin, ArrowLeft } from "lucide-react";
-import { mockPurchaseOrders, mockQuotations, mockSuppliers, Supplier } from "../lib/mockData";
+import { Supplier } from "../lib/mockData";
 
 interface SuppliersModuleProps {
   onAddSupplier?: () => void;
@@ -27,9 +28,9 @@ interface SuppliersModuleProps {
 }
 
 export function SuppliersModule({ onAddSupplier, onEditSupplier }: SuppliersModuleProps) {
+  const { purchaseOrders, quotations, suppliers } = useData();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSupplier, setSelectedSupplier] = useState<Supplier | null>(null);
-  const suppliers = mockSuppliers;
 
   const filteredSuppliers = suppliers.filter((supplier) =>
     supplier.supplierName.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -38,8 +39,8 @@ export function SuppliersModule({ onAddSupplier, onEditSupplier }: SuppliersModu
   );
 
   if (selectedSupplier) {
-    const supplierPOs = mockPurchaseOrders.filter(po => po.supplierId === selectedSupplier.supplierId);
-    const supplierQuotations = mockQuotations.filter(q => q.supplierId === selectedSupplier.supplierId);
+    const supplierPOs = purchaseOrders.filter(po => po.supplierId === selectedSupplier.supplierId);
+    const supplierQuotations = quotations.filter(q => q.supplierId === selectedSupplier.supplierId);
     const totalSpend = supplierPOs
       .filter(po => po.status === 'approved' || po.status === 'completed')
       .reduce((sum, po) => sum + po.totalAmount, 0);

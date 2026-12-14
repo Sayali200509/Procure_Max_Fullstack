@@ -1,0 +1,310 @@
+================================================================================
+✅ PROCUREMAX STQA - QUICK START CHECKLIST
+================================================================================
+
+Print this page and check off as you complete each step!
+
+================================================================================
+PRE-WORK (Before you start)
+================================================================================
+
+[ ] Read PROJECT_SUMMARY.txt
+[ ] Read 03_Guides/SCREENSHOT_GUIDE.md carefully
+[ ] Bookmark STEP_BY_STEP.md for reference
+[ ] Close all unnecessary programs
+[ ] Have 4GB free RAM available
+[ ] Have Chrome/Firefox browser ready
+[ ] Have VS Code installed
+
+================================================================================
+PHASE 1: AUTOMATED SETUP (30-40 minutes)
+================================================================================
+
+[ ] Navigate to 04_Scripts folder
+
+WINDOWS USERS:
+[ ] Double-click SETUP_WINDOWS.bat
+[ ] Read all messages in command prompt
+[ ] Wait for "BUILD SUCCESS" message
+[ ] Close command prompt
+
+LINUX/MAC USERS:
+[ ] Open Terminal
+[ ] Navigate to 04_Scripts folder
+[ ] Run: bash SETUP_LINUX_MAC.sh
+[ ] Read all messages
+[ ] Wait for "SETUP COMPLETE!" message
+[ ] Close Terminal
+
+ALL USERS:
+[ ] Verify by running: mvn -version
+[ ] Verify by running: java -version
+[ ] Both commands should work without errors
+
+================================================================================
+PHASE 2: CODE SCREENSHOTS (15 minutes)
+================================================================================
+
+[ ] Open VS Code with project: code .
+[ ] Take screenshot #1: pom.xml full file
+[ ] Take screenshot #2: Java file header (imports)
+[ ] Take screenshot #3: @BeforeMethod and @AfterMethod
+[ ] Take screenshot #4: testValidLogin() method
+[ ] Take screenshot #5: testAddNewSupplier() method
+[ ] Take screenshot #6: testCreatePurchaseOrder() method
+[ ] Take screenshot #7: testAddInventoryItem() method
+[ ] Take screenshot #8: testng.xml configuration file
+[ ] Take screenshot #9: Maven build success message
+
+SAVE ALL IN: 05_Screenshots/Code_Implementation/
+
+================================================================================
+PHASE 3: APPLICATION SETUP (30 minutes)
+================================================================================
+
+[ ] Start Backend
+     [ ] Open Terminal
+     [ ] Navigate to backend folder
+     [ ] Run: npm install
+     [ ] Run: npm start
+     [ ] Wait for: "Server listening on port 3000"
+     [ ] Take screenshot #10: Backend running
+
+[ ] Start Frontend
+     [ ] Open NEW Terminal
+     [ ] Navigate to frontend folder
+     [ ] Run: npm install
+     [ ] Run: npm start
+     [ ] Wait for: "VITE ready"
+     [ ] Take screenshot #11: Frontend running
+
+[ ] Open Browser
+     [ ] Open Chrome
+     [ ] Go to: http://localhost:5173
+     [ ] See ProcureMax login page
+     [ ] Take screenshot #12: Login page
+
+[ ] Login to App
+     [ ] Email: pm@procuremax.com
+     [ ] Password: ValidPass123
+     [ ] Click Login
+     [ ] See Dashboard
+     [ ] Take screenshot #13: Dashboard
+
+[ ] Explore Modules
+     [ ] Click Suppliers menu
+     [ ] Take screenshot #14: Supplier list
+     [ ] Click Add New Supplier
+     [ ] Take screenshot #15: Add supplier form
+     [ ] Click Purchase Orders menu
+     [ ] Take screenshot #16: PO page
+     [ ] Click Inventory menu
+     [ ] Take screenshot #17: Inventory page
+     [ ] Click Budget menu
+     [ ] Take screenshot #18: Budget page
+
+SAVE ALL IN: 05_Screenshots/App_Screens/
+
+================================================================================
+PHASE 4: TEST EXECUTION (30 minutes)
+================================================================================
+
+[ ] Open NEW Terminal (3rd one!)
+[ ] Navigate to 02_Code folder
+
+[ ] Run Tests
+     [ ] Command: mvn clean test
+     [ ] Watch terminal output
+     [ ] Watch Chrome open automatically
+     [ ] DON'T CLOSE CHROME
+     [ ] Wait for tests to complete
+
+[ ] Take Screenshots During Testing
+     [ ] Screenshot #19: Maven test command starting
+     [ ] Screenshot #20: Tests building
+     [ ] Screenshot #21: Chrome browser opening
+     [ ] Screenshot #22: Selenium logging in
+     [ ] Screenshot #23: Selenium filling forms
+     [ ] Screenshot #24: Console output
+     [ ] Screenshot #25: Final results "BUILD SUCCESS"
+
+[ ] After Tests Complete
+     [ ] Check console output:
+         "Tests run: 42"
+         "Failures: 0"
+         "BUILD SUCCESS"
+     [ ] If you see this: ✅ TESTS PASSED!
+     [ ] If you see errors: ❌ Check troubleshooting
+
+SAVE ALL IN: 05_Screenshots/Test_Execution/
+
+================================================================================
+PHASE 5: VIEW REPORTS (15 minutes)
+================================================================================
+
+[ ] Generate Report
+     [ ] Command: mvn surefire-report:report
+     [ ] Wait for: BUILD SUCCESS
+
+[ ] Open Test Report HTML
+     [ ] Command: 
+         Windows: start target\surefire-reports\index.html
+         Mac: open target/surefire-reports/index.html
+         Linux: open target/surefire-reports/index.html
+     [ ] Report opens in browser
+
+[ ] Take Report Screenshots
+     [ ] Screenshot #26: Main test report page
+     [ ] Click on a test result
+     [ ] Screenshot #27: Test detail page
+     [ ] Screenshot #28: Final success confirmation
+
+[ ] Final Proof Screenshots
+     [ ] Screenshot #29: Terminal showing "BUILD SUCCESS"
+     [ ] Screenshot #30: Statistics "Tests run: 42, Failures: 0"
+     [ ] Screenshot #31: All folders organized
+     [ ] Screenshot #32: Complete project ready
+
+SAVE ALL IN: 05_Screenshots/Results/
+
+================================================================================
+PHASE 6: ORGANIZE SCREENSHOTS (30 minutes)
+================================================================================
+
+VERIFY ALL SCREENSHOTS EXIST:
+
+Setup/ (5 screenshots)
+  [ ] 06_pom_xml_Full.png
+  [ ] 07_TestClass_Header.png
+  [ ] 08_BeforeAfter_Methods.png
+  [ ] 09_Test_ValidLogin.png
+  [ ] 10_Test_AddSupplier.png
+  [ ] 11_Test_CreatePO.png
+  [ ] 12_Test_AddInventory.png
+  [ ] 13_testng_xml_Config.png
+  [ ] 14_Maven_Build_Success.png
+
+Code_Implementation/ (9 screenshots)
+  [ ] 15_App_Login_Page.png
+  [ ] 16_App_Dashboard.png
+  [ ] 17_App_Supplier_List.png
+  [ ] 18_App_Add_Supplier.png
+  [ ] 19_App_PurchaseOrder.png
+  [ ] 20_App_Inventory.png
+  [ ] 21_App_Budget.png
+
+App_Screens/ (7 screenshots)
+  [ ] 22_Maven_Test_Start.png
+  [ ] 23_Tests_Building.png
+  [ ] 24_Chrome_Open.png
+  [ ] 25_Test_Executing.png
+  [ ] 26_Test_Executing2.png
+  [ ] 27_Console_Running.png
+  [ ] 28_Console_Results.png
+  [ ] 29_TestNG_Report.png
+  [ ] 30_TestNG_Details.png
+
+Test_Execution/ (10 screenshots)
+  [ ] 31_Build_Success.png
+  [ ] 32_Test_Statistics.png
+  [ ] 33_Report_Summary.png
+  [ ] 34_Project_Complete.png
+  [ ] 35_Final_Ready.png
+  [ ] 36_Submission_Folder.png
+
+Results/ (5 screenshots)
+  [ ] All screenshots properly saved and named
+
+COPY TO FINAL SUBMISSION:
+  [ ] Copy 01_Documentation/ to 06_FinalSubmission/
+  [ ] Copy 02_Code/ to 06_FinalSubmission/
+  [ ] Copy 05_Screenshots/ to 06_FinalSubmission/
+  [ ] Copy README.md to 06_FinalSubmission/
+
+================================================================================
+PHASE 7: FINAL VERIFICATION (15 minutes)
+================================================================================
+
+[ ] Verify All Files
+    [ ] 01_Documentation/ has 4 .docx files
+    [ ] 02_Code/ has 3 files (Java, pom.xml, testng.xml)
+    [ ] 05_Screenshots/ has 36 PNG files
+    [ ] All files organized in folders
+    [ ] No spelling errors in filenames
+    [ ] All PNG files (not JPG)
+
+[ ] Final Test
+    [ ] Run: mvn clean test (one more time)
+    [ ] Verify BUILD SUCCESS
+    [ ] Verify all tests pass
+    [ ] Verify test report generates
+
+[ ] Ready to Submit?
+    [ ] All documentation complete
+    [ ] All code in place
+    [ ] All 36 screenshots captured
+    [ ] All files organized
+    [ ] Can run mvn test successfully
+    [ ] Can demo for 10 minutes
+    [ ] Ready to submit to faculty!
+
+================================================================================
+OPTIONAL: PREPARE DEMO FOR FACULTY
+================================================================================
+
+Practice this 10-minute demo:
+
+[ ] Start VS Code with project open
+[ ] Show pom.xml (dependencies)
+[ ] Show Java test code (test methods)
+[ ] Show testng.xml (configuration)
+[ ] Run: mvn clean test
+[ ] Point out Chrome opening automatically
+[ ] Show tests executing
+[ ] When complete, open test report
+[ ] Show: 42 tests, passed/failed stats
+[ ] Explain the project and approach
+[ ] Be ready to answer questions
+
+================================================================================
+✅ COMPLETION STATUS
+================================================================================
+
+READY TO SUBMIT when you have:
+
+✅ All 4 documentation files
+✅ All 3 code files
+✅ All 36 screenshots
+✅ Proper folder organization
+✅ Can run mvn test successfully
+✅ Test report generates
+✅ Can demonstrate for 10 minutes
+
+================================================================================
+🎉 YOU'RE DONE!
+================================================================================
+
+When all items above are checked:
+  → Your project is 100% complete!
+  → Ready to submit to faculty!
+  → Ready for presentation!
+  → Time to celebrate! 🎊
+
+================================================================================
+NOTES / ISSUES:
+================================================================================
+
+Use this space to note any issues or questions:
+
+_________________________________________________________________
+
+_________________________________________________________________
+
+_________________________________________________________________
+
+================================================================================
+
+Good luck! You've got this! 🚀
+
+Print this checklist and keep it handy while you work!
+Check off each item as you complete it!

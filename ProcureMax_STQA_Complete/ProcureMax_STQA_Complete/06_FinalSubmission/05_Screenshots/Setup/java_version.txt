@@ -1,0 +1,5 @@
+COMMAND: java -version
+
+openjdk version "24.0.2" 2025-07-15
+OpenJDK Runtime Environment Temurin-24.0.2+12
+Java HotSpot 64-Bit Server VM

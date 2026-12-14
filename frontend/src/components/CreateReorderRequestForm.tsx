@@ -6,7 +6,7 @@ import { Label } from "./ui/label";
 import { Textarea } from "./ui/textarea";
 import { toast } from "sonner";
 import { useData } from "../lib/dataContext";
-import { mockReorderRequests, mockProducts, LowStockProduct } from "../lib/mockData";
+import { LowStockProduct } from "../lib/mockData";
 import { ArrowLeft } from "lucide-react";
 import {
   Select,
@@ -29,7 +29,7 @@ export function CreateReorderRequestForm({ onBack, onComplete, preselectedProduc
     priority: "",
     justification: "",
   });
-  const { addReorderRequest } = useData();
+  const { addReorderRequest, products } = useData();
 
   useEffect(() => {
     if (preselectedProduct) {
@@ -47,10 +47,10 @@ export function CreateReorderRequestForm({ onBack, onComplete, preselectedProduc
       toast.error("Please fill in all required fields");
       return;
     }
-    const product = mockProducts.find(p => p.productId.toString() === formData.productId);
+    const product = products.find(p => p.productId.toString() === formData.productId);
     if (product) {
       addReorderRequest({
-        requestId: Math.max(...mockReorderRequests.map(r => r.requestId)) + 1,
+        requestId: 0, // assigned by the server
         productId: parseInt(formData.productId),
         productName: product.productName,
         sku: product.sku,
@@ -95,7 +95,7 @@ export function CreateReorderRequestForm({ onBack, onComplete, preselectedProduc
                   <SelectValue placeholder="Select product" />
                 </SelectTrigger>
                 <SelectContent>
-                  {mockProducts.map((product) => (
+                  {products.map((product) => (
                     <SelectItem key={product.productId} value={product.productId.toString()}>
                       {product.productName} ({product.sku})
                     </SelectItem>

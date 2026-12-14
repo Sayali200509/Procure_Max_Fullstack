@@ -1,3 +1,5 @@
+import { useData } from "../lib/dataContext";
+import type { PurchaseOrder } from "../lib/mockData";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
@@ -21,7 +23,6 @@ import {
   TableRow,
 } from "./ui/table";
 import { ArrowLeft, Plus, Trash2, CheckCircle } from "lucide-react";
-import { mockSuppliers, mockProducts } from "../lib/mockData";
 import { Separator } from "./ui/separator";
 
 interface POItem {
@@ -40,6 +41,7 @@ interface CreatePurchaseOrderFormProps {
 }
 
 export function CreatePurchaseOrderForm({ onBack, onComplete }: CreatePurchaseOrderFormProps) {
+  const { products, suppliers, addPurchaseOrder } = useData();
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedSupplier, setSelectedSupplier] = useState("");
   const [requestedBy, setRequestedBy] = useState("David Miller");
@@ -52,7 +54,7 @@ export function CreatePurchaseOrderForm({ onBack, onComplete }: CreatePurchaseOr
   const totalAmount = items.reduce((sum, item) => sum + item.lineTotal, 0);
 
   const handleAddItem = () => {
-    const product = mockProducts.find(p => p.productId.toString() === selectedProduct);
+    const product = products.find(p => p.productId.toString() === selectedProduct);
     if (!product || !quantity) return;
 
     const qty = parseInt(quantity);
@@ -76,14 +78,13 @@ export function CreatePurchaseOrderForm({ onBack, onComplete }: CreatePurchaseOr
   };
 
   const handleSubmit = () => {
-    // In a real app, this would submit to the backend
-    console.log("Submitting PO:", {
-      supplierId: selectedSupplier,
+    // Totals, IDs and approval records are produced by the server.
+    addPurchaseOrder({
+      supplierId: Number(selectedSupplier),
       requestedBy,
       deliveryDate,
-      priority,
-      items,
-      totalAmount,
+      priority: priority as PurchaseOrder['priority'],
+      items: items.map(i => ({ productId: i.productId, quantity: i.quantity, unitPrice: i.unitPrice })) as PurchaseOrder['items'],
     });
     onComplete();
   };
@@ -130,7 +131,7 @@ export function CreatePurchaseOrderForm({ onBack, onComplete }: CreatePurchaseOr
                     <SelectValue placeholder="Select supplier" />
                   </SelectTrigger>
                   <SelectContent>
-                    {mockSuppliers
+                    {suppliers
                       .filter(s => s.active)
                       .map((supplier) => (
                         <SelectItem key={supplier.supplierId} value={supplier.supplierId.toString()}>
@@ -212,7 +213,7 @@ export function CreatePurchaseOrderForm({ onBack, onComplete }: CreatePurchaseOr
                       <SelectValue placeholder="Select product" />
                     </SelectTrigger>
                     <SelectContent>
-                      {mockProducts
+                      {products
                         .filter(p => p.active)
                         .map((product) => (
                           <SelectItem key={product.productId} value={product.productId.toString()}>
@@ -313,7 +314,7 @@ export function CreatePurchaseOrderForm({ onBack, onComplete }: CreatePurchaseOr
                 <div className="grid gap-4 md:grid-cols-2">
                   <div>
                     <p className="text-muted-foreground mb-1">Supplier</p>
-                    <p>{mockSuppliers.find(s => s.supplierId.toString() === selectedSupplier)?.supplierName}</p>
+                    <p>{suppliers.find(s => s.supplierId.toString() === selectedSupplier)?.supplierName}</p>
                   </div>
                   <div>
                     <p className="text-muted-foreground mb-1">Requested By</p>

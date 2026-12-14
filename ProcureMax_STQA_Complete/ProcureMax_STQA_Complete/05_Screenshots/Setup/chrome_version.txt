@@ -1,0 +1,4 @@
+Chrome browser version verified from the installed executable and Selenium session:
+
+Chrome 153.0.8010.53
+ChromeDriver 152.0.7977.82

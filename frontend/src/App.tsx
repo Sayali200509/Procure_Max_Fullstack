@@ -47,7 +47,9 @@ import { ProfileDialog } from "./components/ProfileDialog";
 import { PreferencesDialog } from "./components/PreferencesDialog";
 import { LogoutDialog } from "./components/LogoutDialog";
 import { LoginScreen } from "./components/LoginScreen";
-import { PurchaseOrder, Supplier, Invoice, LowStockProduct, mockLowStockProducts } from "./lib/mockData";
+import { PurchaseOrder, Supplier, Invoice, LowStockProduct } from "./lib/mockData";
+import { api, tokenStore, setUnauthorizedHandler } from "./lib/apiClient";
+import { toast } from "sonner";
 import { Input } from "./components/ui/input";
 import { Button } from "./components/ui/button";
 import { Avatar, AvatarFallback } from "./components/ui/avatar";
@@ -114,8 +116,7 @@ function AppContent() {
   // Invoices navigation state
   const [recordingPaymentInvoice, setRecordingPaymentInvoice] = useState<Invoice | null>(null);
   
-  const { purchaseOrders, inventoryItems, invoices } = useData();
-  const lowStockProducts = mockLowStockProducts;
+  const { purchaseOrders, inventoryItems, invoices, lowStockProducts } = useData();
 
   // Role-specific notification counts
   const getRoleNotifications = () => {
@@ -163,20 +164,46 @@ function AppContent() {
   const notifications = getRoleNotifications();
 
   const handleLogout = () => {
+    tokenStore.clear();
     setCurrentUser(null);
     setShowLogoutDialog(false);
   };
 
-  const handleLogin = (email: string) => {
-    // Set default user as Purchase Manager on login
+  const handleLogin = async (email: string, password: string) => {
+    const result = await api.auth.login(email, password);
+    tokenStore.set(result.token);
     setCurrentUser({
-      id: 4,
-      name: 'Michael Chen',
-      email: email,
-      role: 'purchase-manager',
-      department: 'Procurement',
+      id: result.user.id,
+      name: result.user.name,
+      email: result.user.email,
+      role: result.user.role,
+      department: result.user.department,
     });
+    setCurrentView("dashboard");
   };
+
+  // Restore the session after a page refresh, and sign out if the server rejects our token.
+  const [restoringSession, setRestoringSession] = useState(!!tokenStore.get());
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      tokenStore.clear();
+      setCurrentUser(null);
+      toast.error("Your session has expired. Please sign in again.");
+    });
+    if (tokenStore.get()) {
+      api.auth.me()
+        .then(({ user }) => setCurrentUser({
+          id: user.id, name: user.name, email: user.email, role: user.role, department: user.department,
+        }))
+        .catch(() => tokenStore.clear())
+        .finally(() => setRestoringSession(false));
+    }
+    return () => setUnauthorizedHandler(null);
+  }, []);
+
+  if (restoringSession) {
+    return <div className="flex min-h-screen items-center justify-center text-muted-foreground">Loading…</div>;
+  }
 
   if (!currentUser) {
     return <LoginScreen onLogin={handleLogin} />;

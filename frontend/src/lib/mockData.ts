@@ -78,6 +78,8 @@ export interface InventoryItem {
   preferredSupplierId?: number;
   preferredSupplierName?: string;
   lastPurchaseOrderId?: number;
+  reorderLevel?: number;
+  recommendedOrderQty?: number;
 }
 
 export interface LowStockProduct {
